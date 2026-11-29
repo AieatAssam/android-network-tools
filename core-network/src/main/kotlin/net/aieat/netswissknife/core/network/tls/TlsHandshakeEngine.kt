@@ -22,6 +22,12 @@ internal interface TlsHandshakeEngine {
     /** Protocols enabled by the local TLS provider and suitable for a separate protocol probe. */
     fun enabledProtocols(): Set<String>
 
+    /**
+     * Protocols the provider can negotiate when asked for one by name, enabled by default or not.
+     * Current Android releases still implement TLS 1.0 and 1.1 but leave them switched off.
+     */
+    fun supportedProtocols(): Set<String> = enabledProtocols()
+
     fun openConnection(
         host: String,
         port: Int,
@@ -77,6 +83,15 @@ internal class SocketTlsHandshakeEngine(
         val socket = socketFactory.create(context)
         return try {
             socket.enabledProtocols.toSet()
+        } finally {
+            socket.close()
+        }
+    }
+
+    override fun supportedProtocols(): Set<String> {
+        val socket = socketFactory.create(context)
+        return try {
+            socket.supportedProtocols.toSet()
         } finally {
             socket.close()
         }

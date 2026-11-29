@@ -1,12 +1,12 @@
 package net.aieat.netswissknife.core.domain
 
+import net.aieat.netswissknife.core.network.ErrorCode
 import net.aieat.netswissknife.core.network.HostValidator
 import net.aieat.netswissknife.core.network.NetworkResult
-import net.aieat.netswissknife.core.network.ErrorCode
+import net.aieat.netswissknife.core.network.operation.OperationSession
+import net.aieat.netswissknife.core.network.tls.TlsInspectorOptions
 import net.aieat.netswissknife.core.network.tls.TlsInspectorRepository
 import net.aieat.netswissknife.core.network.tls.TlsInspectorResult
-import net.aieat.netswissknife.core.network.tls.TlsInspectorOptions
-import net.aieat.netswissknife.core.network.operation.OperationSession
 
 data class TlsInspectorParams(
     val host: String,
@@ -25,13 +25,17 @@ object TlsInspectorErrorKeys {
 
     /** The server refused the handshake (handshake_failure) and the certificate could not be read either. */
     const val HANDSHAKE_REJECTED_DESCRIPTION = "tls_handshake_rejected"
+    const val PROTOCOL_UNSUPPORTED_DESCRIPTION = "tls_protocol_unsupported"
 }
 
-class TlsInspectorUseCase(private val repository: TlsInspectorRepository) {
-
-    suspend operator fun invoke(params: TlsInspectorParams): NetworkResult<TlsInspectorResult> {
-        return invokeValidated(params, null)
-    }
+class TlsInspectorUseCase(
+    private val repository: TlsInspectorRepository,
+) {
+    suspend operator fun invoke(params: TlsInspectorParams): NetworkResult<TlsInspectorResult> =
+        invokeValidated(
+            params = params,
+            operationSession = null,
+        )
 
     /** Caller-owned operation variant; the one-argument overload remains source-compatible. */
     suspend operator fun invoke(
@@ -51,9 +55,10 @@ class TlsInspectorUseCase(private val repository: TlsInspectorRepository) {
         if (params.port !in 1..65_535) return NetworkResult.error(ErrorCode.PORT_OUT_OF_RANGE, "Port must be between 1 and 65535", args = listOf(params.port, 1, 65_535))
         if (params.timeoutMs !in 500..30_000) return NetworkResult.error(ErrorCode.TIMEOUT_OUT_OF_RANGE, "Timeout must be between 500 ms and 30 000 ms", args = listOf(500, 30_000))
 
-        val normalizedPin = params.expectedPinSha256?.let { supplied ->
-            supplied.trim().replace(":", "").uppercase()
-        }
+        val normalizedPin =
+            params.expectedPinSha256?.let { supplied ->
+                supplied.trim().replace(":", "").uppercase()
+            }
         if (normalizedPin != null && !normalizedPin.matches(SHA256_HEX_PATTERN)) {
             return NetworkResult.error(
                 code = ErrorCode.TLS_PIN_INVALID,

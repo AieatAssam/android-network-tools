@@ -673,6 +673,10 @@ private fun TlsErrorContent(
                 stringResource(R.string.tls_handshake_rejected)
             }
 
+            TlsInspectorErrorKeys.PROTOCOL_UNSUPPORTED_DESCRIPTION -> {
+                stringResource(R.string.tls_protocol_unsupported)
+            }
+
             else -> {
                 message
             }

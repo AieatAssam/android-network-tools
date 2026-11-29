@@ -3,13 +3,12 @@ package net.aieat.netswissknife.core.network.tls
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import net.aieat.netswissknife.core.network.ErrorCode
 import net.aieat.netswissknife.core.network.HostValidator
 import net.aieat.netswissknife.core.network.MonotonicClock
-import net.aieat.netswissknife.core.network.ErrorCode
 import net.aieat.netswissknife.core.network.NetworkResult
 import net.aieat.netswissknife.core.network.SystemMonotonicClock
 import net.aieat.netswissknife.core.network.elapsedMillisSince
-import net.aieat.netswissknife.core.network.resolverErrorMessage
 import net.aieat.netswissknife.core.network.net.NetworkBinder
 import net.aieat.netswissknife.core.network.net.NoOpNetworkBinder
 import net.aieat.netswissknife.core.network.operation.CancellationReason
@@ -17,11 +16,12 @@ import net.aieat.netswissknife.core.network.operation.OperationCancellationExcep
 import net.aieat.netswissknife.core.network.operation.OperationRunner
 import net.aieat.netswissknife.core.network.operation.OperationSession
 import net.aieat.netswissknife.core.network.operation.ensureCurrentOperationActive
+import net.aieat.netswissknife.core.network.resolverErrorMessage
 import java.security.KeyStore
 import java.security.cert.CertificateException
 import java.security.cert.X509Certificate
-import javax.net.ssl.SSLException
 import javax.net.ssl.SSLContext
+import javax.net.ssl.SSLException
 import javax.net.ssl.SSLSocket
 import javax.net.ssl.TrustManagerFactory
 import javax.net.ssl.X509TrustManager
@@ -36,12 +36,13 @@ private const val TLS_TIMEOUT_MESSAGE = "The server did not answer in time. Chec
 class TlsInspectorRepositoryImpl(
     private val networkBinder: NetworkBinder = NoOpNetworkBinder,
 ) : TlsInspectorRepository {
-
     internal var clock: MonotonicClock = SystemMonotonicClock
     internal var wallClockMillis: () -> Long = System::currentTimeMillis
-    internal var socketFactory: TlsInspectorSocketFactory = TlsInspectorSocketFactory { context ->
-        context.socketFactory.createSocket() as SSLSocket
-    }
+    internal var socketFactory: TlsInspectorSocketFactory =
+        TlsInspectorSocketFactory { context ->
+            context.socketFactory.createSocket() as SSLSocket
+        }
+
     /** Tests can inject a fully fake engine; the socket-factory seam remains for cancellation regressions. */
     internal var handshakeEngine: TlsHandshakeEngine? = null
 
@@ -53,7 +54,12 @@ class TlsInspectorRepositoryImpl(
         port: Int,
         timeoutMs: Int,
     ): NetworkResult<TlsInspectorResult> =
-        inspect(host, port, timeoutMs, TlsInspectorOperation.newSession(timeoutMs, clock))
+        inspect(
+            host = host,
+            port = port,
+            timeoutMs = timeoutMs,
+            operationSession = TlsInspectorOperation.newSession(timeoutMs, clock),
+        )
 
     override suspend fun inspect(
         host: String,
@@ -61,15 +67,20 @@ class TlsInspectorRepositoryImpl(
         timeoutMs: Int,
         options: TlsInspectorOptions,
     ): NetworkResult<TlsInspectorResult> =
-        inspect(host, port, timeoutMs, TlsInspectorOperation.newSession(timeoutMs, clock), options)
+        inspect(
+            host = host,
+            port = port,
+            timeoutMs = timeoutMs,
+            operationSession = TlsInspectorOperation.newSession(timeoutMs, clock),
+            options = options,
+        )
 
     override suspend fun inspect(
         host: String,
         port: Int,
         timeoutMs: Int,
         operationSession: OperationSession,
-    ): NetworkResult<TlsInspectorResult> =
-        inspect(host, port, timeoutMs, operationSession, TlsInspectorOptions())
+    ): NetworkResult<TlsInspectorResult> = inspect(host, port, timeoutMs, operationSession, TlsInspectorOptions())
 
     override suspend fun inspect(
         host: String,
@@ -79,11 +90,13 @@ class TlsInspectorRepositoryImpl(
         options: TlsInspectorOptions,
     ): NetworkResult<TlsInspectorResult> {
         if (host.isBlank()) return NetworkResult.error(ErrorCode.HOST_BLANK, developerMessage = "Host must not be blank")
-        if (port !in 1..65_535) return NetworkResult.error(
-            ErrorCode.PORT_OUT_OF_RANGE,
-            developerMessage = "Port must be between 1 and 65535",
-            args = listOf(port, 1, 65_535),
-        )
+        if (port !in 1..65_535) {
+            return NetworkResult.error(
+                ErrorCode.PORT_OUT_OF_RANGE,
+                developerMessage = "Port must be between 1 and 65535",
+                args = listOf(port, 1, 65_535),
+            )
+        }
         if (timeoutMs !in TlsInspectorOperation.MIN_TIMEOUT_MILLIS..TlsInspectorOperation.MAX_TIMEOUT_MILLIS) {
             return NetworkResult.error(
                 ErrorCode.TIMEOUT_OUT_OF_RANGE,
@@ -110,9 +123,10 @@ class TlsInspectorRepositoryImpl(
                     val now = wallClockMillis()
                     val hostnameMatches = certificates.firstOrNull()?.let { HostnameMatcher.matches(host, it) }
                     val chain = certificates.map { TlsCertificateParser.parse(it, now) }
-                    val leafPin = certificates.firstOrNull()?.let {
-                        TlsCertificateParser.sha256Fingerprint(it.encoded).replace(":", "").uppercase()
-                    }
+                    val leafPin =
+                        certificates.firstOrNull()?.let {
+                            TlsCertificateParser.sha256Fingerprint(it.encoded).replace(":", "").uppercase()
+                        }
                     // String.equals is false for a null leaf pin, so no separate null check is needed.
                     val pinMatch = options.expectedPinSha256?.equals(leafPin, ignoreCase = true)
                     val issues = ChainAnalyzer.analyze(certificates, trusted, now, hostnameMatches, pinMatch)
@@ -123,11 +137,12 @@ class TlsInspectorRepositoryImpl(
                         } else {
                             null
                         }
-                    val protocolProbes = if (options.probeProtocols && primary.handshakeCompleted) {
-                        probeProtocols(engine, host, port, timeoutMs, operationSession)
-                    } else {
-                        null
-                    }
+                    val protocolProbes =
+                        if (options.probeProtocols && primary.handshakeCompleted) {
+                            probeProtocols(engine, host, port, timeoutMs, operationSession)
+                        } else {
+                            null
+                        }
 
                     NetworkResult.Success(
                         TlsInspectorResult(
@@ -148,7 +163,7 @@ class TlsInspectorRepositoryImpl(
                             pinMatch = pinMatch,
                             untrustedRootName = rootName,
                             handshakeCompleted = primary.handshakeCompleted,
-                        )
+                        ),
                     )
                 }
             } catch (cancelled: CancellationException) {
@@ -164,16 +179,23 @@ class TlsInspectorRepositoryImpl(
                 throw cancelled
             } catch (failure: Exception) {
                 when (operationSession.cancellationReason) {
-                    null -> Unit
-                    CancellationReason.DEADLINE_EXCEEDED ->
+                    null -> {
+                        Unit
+                    }
+
+                    CancellationReason.DEADLINE_EXCEEDED -> {
                         return@withContext NetworkResult.error(
                             ErrorCode.TLS_INSPECTION_FAILED,
                             developerMessage = TLS_TIMEOUT_MESSAGE,
                             cause = failure,
                         )
-                    else -> throw OperationCancellationException(operationSession.cancellationReason!!, failure)
+                    }
+
+                    else -> {
+                        throw OperationCancellationException(operationSession.cancellationReason!!, failure)
+                    }
                 }
-                if (failure is SSLException && isPlaintextResponse(failure)) {
+                if (failure is SSLException && TlsHandshakeFailure.isPlaintextResponse(failure)) {
                     return@withContext NetworkResult.error(
                         ErrorCode.TLS_HANDSHAKE_FAILED,
                         developerMessage = "Port does not appear to speak TLS",
@@ -181,7 +203,15 @@ class TlsInspectorRepositoryImpl(
                         descriptionKey = NOT_TLS_PORT_DESCRIPTION,
                     )
                 }
-                if (failure is SSLException && isHandshakeRejection(failure)) {
+                if (failure is SSLException && TlsHandshakeFailure.isProtocolVersionMismatch(failure)) {
+                    return@withContext NetworkResult.error(
+                        ErrorCode.TLS_HANDSHAKE_FAILED,
+                        developerMessage = "Server and device share no TLS version",
+                        cause = failure,
+                        descriptionKey = PROTOCOL_UNSUPPORTED_DESCRIPTION,
+                    )
+                }
+                if (failure is SSLException && TlsHandshakeFailure.isHandshakeRejection(failure)) {
                     return@withContext NetworkResult.error(
                         ErrorCode.TLS_HANDSHAKE_FAILED,
                         developerMessage = "Server rejected the TLS handshake",
@@ -204,6 +234,11 @@ class TlsInspectorRepositoryImpl(
      * what this device's TLS stack cannot offer (for example a P-521 curve on Android). The alert
      * arrives before any certificate, so retry with a compatibility hello that only reads the
      * certificates. The original failure is rethrown if that does not work either.
+     *
+     * A server that only speaks TLS 1.0 or 1.1 fails differently: the provider's default hello
+     * offers neither, so the handshake ends on a version mismatch. Those versions are first tried
+     * by name, which completes a real handshake where the provider still implements them, and the
+     * certificate capture covers providers that do not.
      */
     private suspend fun performPrimaryHandshake(
         engine: TlsHandshakeEngine,
@@ -215,7 +250,11 @@ class TlsInspectorRepositoryImpl(
         try {
             performHandshake(engine, host, port, timeoutMs, operationSession, protocol = null)
         } catch (original: SSLException) {
-            if (!isHandshakeRejection(original)) throw original
+            val versionMismatch = TlsHandshakeFailure.isProtocolVersionMismatch(original)
+            if (!versionMismatch && !TlsHandshakeFailure.isHandshakeRejection(original)) throw original
+            if (versionMismatch) {
+                legacyHandshake(engine, host, port, timeoutMs, operationSession)?.let { return it }
+            }
             try {
                 performHandshake(engine, host, port, timeoutMs, operationSession, protocol = null, compatibility = true)
             } catch (cancelled: CancellationException) {
@@ -226,6 +265,28 @@ class TlsInspectorRepositoryImpl(
             }
         }
 
+    /** The first completed handshake over a TLS version the provider implements but does not enable. */
+    private suspend fun legacyHandshake(
+        engine: TlsHandshakeEngine,
+        host: String,
+        port: Int,
+        timeoutMs: Int,
+        operationSession: OperationSession,
+    ): TimedHandshake? {
+        val enabled = engine.enabledProtocols()
+        val supported = engine.supportedProtocols()
+        LEGACY_PROTOCOLS.filter { it in supported && it !in enabled }.forEach { protocol ->
+            try {
+                return performHandshake(engine, host, port, timeoutMs, operationSession, protocol)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                ensureCurrentOperationActive()
+            }
+        }
+        return null
+    }
+
     private suspend fun performHandshake(
         engine: TlsHandshakeEngine,
         host: String,
@@ -235,19 +296,20 @@ class TlsInspectorRepositoryImpl(
         protocol: String?,
         compatibility: Boolean = false,
     ): TimedHandshake {
-        val connection = try {
-            if (compatibility) {
-                engine.openCompatibilityConnection(host, port, timeoutMs)
-            } else {
-                engine.openConnection(host, port, timeoutMs, protocol)
+        val connection =
+            try {
+                if (compatibility) {
+                    engine.openCompatibilityConnection(host, port, timeoutMs)
+                } else {
+                    engine.openConnection(host, port, timeoutMs, protocol)
+                }
+            } catch (failure: IllegalArgumentException) {
+                // A protocol-specific IllegalArgumentException here occurs while configuring the
+                // local socket, before any endpoint interaction. It means this provider cannot test
+                // that candidate; errors after the connection opens remain ambiguous.
+                if (protocol != null) throw ProtocolNotTestableException(protocol, failure)
+                throw failure
             }
-        } catch (failure: IllegalArgumentException) {
-            // A protocol-specific IllegalArgumentException here occurs while configuring the
-            // local socket, before any endpoint interaction. It means this provider cannot test
-            // that candidate; errors after the connection opens remain ambiguous.
-            if (protocol != null) throw ProtocolNotTestableException(protocol, failure)
-            throw failure
-        }
         operationSession.resources.register(connection)
         var failure: Throwable? = null
         var surfacedCloseFailure: Throwable? = null
@@ -305,22 +367,28 @@ class TlsInspectorRepositoryImpl(
         timeoutMs: Int,
         operationSession: OperationSession,
     ): ProtocolProbeResults {
-        val localEnabled = engine.enabledProtocols()
+        val localEnabled = engine.supportedProtocols()
         val results = linkedMapOf<String, Boolean>()
         val unknown = linkedSetOf<String>()
         val notTestable = CANDIDATE_PROTOCOLS.filterNot(localEnabled::contains).toMutableSet()
         CANDIDATE_PROTOCOLS.filter(localEnabled::contains).forEach { protocol ->
             try {
                 val handshake = performHandshake(engine, host, port, timeoutMs, operationSession, protocol)
-                if (handshake.snapshot.protocol == protocol) results[protocol] = true
-                else unknown += protocol
+                if (handshake.snapshot.protocol == protocol) {
+                    results[protocol] = true
+                } else {
+                    unknown += protocol
+                }
             } catch (cancelled: CancellationException) {
                 throw cancelled
             } catch (failure: ProtocolNotTestableException) {
                 notTestable += failure.protocol
             } catch (failure: SSLException) {
-                if (isProtocolVersionRejection(failure)) results[protocol] = false
-                else unknown += protocol
+                if (TlsHandshakeFailure.isProtocolVersionMismatch(failure)) {
+                    results[protocol] = false
+                } else {
+                    unknown += protocol
+                }
             } catch (_: Exception) {
                 // A connection or negotiation failure does not establish protocol support.
                 unknown += protocol
@@ -329,57 +397,27 @@ class TlsInspectorRepositoryImpl(
         return ProtocolProbeResults(results, unknown, notTestable)
     }
 
-    /**
-     * A plain-text server (for example port 80 answering HTTP) answers the ClientHello with bytes
-     * that are not a TLS record. Providers report that as one of these record-layer errors.
-     */
-    private fun isPlaintextResponse(failure: Throwable): Boolean {
-        var current: Throwable? = failure
-        while (current != null) {
-            val message = current.message.orEmpty()
-            if (PLAINTEXT_RESPONSE_ALERT.containsMatchIn(message)) return true
-            current = current.cause
-        }
-        return false
-    }
-
-    private fun isHandshakeRejection(failure: Throwable): Boolean {
-        var current: Throwable? = failure
-        while (current != null) {
-            if (HANDSHAKE_FAILURE_ALERT.containsMatchIn(current.message.orEmpty())) return true
-            current = current.cause
-        }
-        return false
-    }
-
-    private fun isProtocolVersionRejection(failure: SSLException): Boolean {
-        var current: Throwable? = failure
-        while (current != null) {
-            val message = current.message.orEmpty()
-            if (PROTOCOL_VERSION_ALERT.containsMatchIn(message)) return true
-            current = current.cause
-        }
-        return false
-    }
-
     /** Validates [certs] against the JVM/Android trust store without a network call. */
-    private fun checkTrust(certs: List<X509Certificate>): Boolean = try {
-        if (certs.isEmpty()) return false
-        val tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
-        tmf.init(null as KeyStore?)
-        val tm = tmf.trustManagers.filterIsInstance<X509TrustManager>().firstOrNull()
-            ?: return false
-        val authType = when (certs.firstOrNull()?.publicKey?.algorithm) {
-            "EC" -> "EC"
-            else -> "RSA"
+    private fun checkTrust(certs: List<X509Certificate>): Boolean =
+        try {
+            if (certs.isEmpty()) return false
+            val tmf = TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm())
+            tmf.init(null as KeyStore?)
+            val tm =
+                tmf.trustManagers.filterIsInstance<X509TrustManager>().firstOrNull()
+                    ?: return false
+            val authType =
+                when (certs.firstOrNull()?.publicKey?.algorithm) {
+                    "EC" -> "EC"
+                    else -> "RSA"
+                }
+            tm.checkServerTrusted(certs.toTypedArray(), authType)
+            true
+        } catch (_: CertificateException) {
+            false
+        } catch (_: Exception) {
+            false
         }
-        tm.checkServerTrusted(certs.toTypedArray(), authType)
-        true
-    } catch (_: CertificateException) {
-        false
-    } catch (_: Exception) {
-        false
-    }
 
     private data class TimedHandshake(
         val snapshot: TlsHandshakeSnapshot,
@@ -401,19 +439,11 @@ class TlsInspectorRepositoryImpl(
 
     private companion object {
         val PIN_PATTERN = Regex("[0-9A-Fa-f]{64}")
-        val PROTOCOL_VERSION_ALERT = Regex("fatal alert:\\s*protocol_version\\b", RegexOption.IGNORE_CASE)
-        val HANDSHAKE_FAILURE_ALERT =
-            Regex("handshake_failure|HANDSHAKE_FAILURE_ON_CLIENT_HELLO", RegexOption.IGNORE_CASE)
-        val PLAINTEXT_RESPONSE_ALERT = Regex(PLAINTEXT_RESPONSE_PATTERN, RegexOption.IGNORE_CASE)
 
-        // Spellings differ by provider: OpenSSL/Conscrypt print WRONG_VERSION_NUMBER with underscores,
-        // Conscrypt's record parser says "Unable to parse TLS packet header", and JSSE says
-        // "Unrecognized SSL message, plaintext connection?".
-        const val PLAINTEXT_RESPONSE_PATTERN =
-            "wrong version number|wrong_version_number|unsupported or unrecognized ssl message|" +
-                "unrecognized ssl message|plaintext connection|unable to parse tls packet header|unknown protocol"
+        val LEGACY_PROTOCOLS = listOf("TLSv1.1", "TLSv1")
         const val NOT_TLS_PORT_DESCRIPTION = "tls_not_tls_port"
         const val HANDSHAKE_REJECTED_DESCRIPTION = "tls_handshake_rejected"
+        const val PROTOCOL_UNSUPPORTED_DESCRIPTION = "tls_protocol_unsupported"
         val CANDIDATE_PROTOCOLS = listOf("TLSv1", "TLSv1.1", "TLSv1.2", "TLSv1.3")
     }
 }
