@@ -571,6 +571,8 @@ class WifiScanViewModel
             if (shouldScan) startScan()
         }
 
+        // The scan age is nullable when the result carries no timestamp, so the safe call is live.
+        @Suppress("kotlin:S6619")
         private fun cachedResultAfterFailure(
             result: WifiScanResult,
             status: WifiScanRefreshStatus,

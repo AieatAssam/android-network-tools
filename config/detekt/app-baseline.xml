@@ -51,7 +51,7 @@
     <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable fun TracerouteScreen</ID>
     <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable @Suppress("kotlin:S3776") private fun HopCard</ID>
     <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable private fun TraceJourneyStats</ID>
-    <ID>CyclomaticComplexMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776") fun startTrace</ID>
+    <ID>CyclomaticComplexMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776", "kotlin:S6619") fun startTrace</ID>
     <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun DomainResultCard</ID>
     <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun WhoisScreen</ID>
     <ID>CyclomaticComplexMethod:WifiScanScreen.kt:@Composable private fun WifiSpectrumCard</ID>
@@ -399,7 +399,7 @@
     <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TraceJourneyStats</ID>
     <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TracerouteFinishedPanel</ID>
     <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TracerouteInputCard</ID>
-    <ID>LongMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776") fun startTrace</ID>
+    <ID>LongMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776", "kotlin:S6619") fun startTrace</ID>
     <ID>LongMethod:WakeOnLanScreen.kt:@Composable fun WakeOnLanScreen</ID>
     <ID>LongMethod:WakeOnLanScreen.kt:@Composable private fun WolInputCard</ID>
     <ID>LongMethod:WakeOnLanScreen.kt:@Composable private fun WolSuccessCard</ID>
@@ -830,7 +830,7 @@
     <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$private fun decodePayload: ToolIntent?</ID>
     <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$private fun percentDecode: String?</ID>
     <ID>ReturnCount:TracerouteHostResolver.kt:BoundedTracerouteHostResolver$@OptIn(InternalCoroutinesApi::class) override suspend fun resolve: String</ID>
-    <ID>ReturnCount:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776") fun startTrace</ID>
+    <ID>ReturnCount:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776", "kotlin:S6619") fun startTrace</ID>
     <ID>ReturnCount:WhoisViewModel.kt:WhoisViewModel$fun lookup</ID>
     <ID>ReturnCount:WifiScanRepositoryImpl.kt:WifiScanRepositoryImpl$@SuppressLint("MissingPermission") private fun buildConnectionInfo: WifiConnectionInfo?</ID>
     <ID>ReturnCount:WifiScanRepositoryImpl.kt:WifiScanRepositoryImpl$@SuppressLint("MissingPermission") private fun getActiveWifiConnection: ActiveWifiConnection?</ID>

@@ -3069,11 +3069,11 @@
         <error line="246" column="45" source="standard:multiline-expression-wrapping" />
         <error line="268" column="37" source="standard:multiline-expression-wrapping" />
         <error line="285" column="38" source="standard:multiline-expression-wrapping" />
-        <error line="358" column="30" source="standard:multiline-expression-wrapping" />
-        <error line="400" column="16" source="standard:function-signature" />
-        <error line="400" column="43" source="standard:function-signature" />
-        <error line="400" column="71" source="standard:function-signature" />
-        <error line="400" column="89" source="standard:function-signature" />
+        <error line="360" column="30" source="standard:multiline-expression-wrapping" />
+        <error line="402" column="16" source="standard:function-signature" />
+        <error line="402" column="43" source="standard:function-signature" />
+        <error line="402" column="71" source="standard:function-signature" />
+        <error line="402" column="89" source="standard:function-signature" />
     </file>
     <file name="src/main/kotlin/net/aieat/netswissknife/app/ui/screens/whois/RelayChainGeometry.kt">
         <error line="7" column="29" source="standard:class-signature" />

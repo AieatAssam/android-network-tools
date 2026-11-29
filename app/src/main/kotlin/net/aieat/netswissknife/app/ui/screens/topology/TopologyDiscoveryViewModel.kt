@@ -315,17 +315,19 @@ class TopologyDiscoveryViewModel
                         // A previously won deadline or other non-user cancellation still resolves as
                         // its error even if the user taps Stop during the cleanup window.
                         val cancellationReason = session.cancellationReason
-                        val userStopped =
-                            current is TopologyUiState.Canceling && current.operationId == currentOperationId &&
-                                (cancellationReason == null || cancellationReason == CancellationReason.USER_STOP)
+                        val canceling =
+                            (current as? TopologyUiState.Canceling)?.takeIf {
+                                it.operationId == currentOperationId &&
+                                    (cancellationReason == null || cancellationReason == CancellationReason.USER_STOP)
+                            }
                         when {
-                            userStopped && current is TopologyUiState.Canceling -> {
+                            canceling != null -> {
                                 _uiState.value =
                                     TopologyUiState.Canceled(
-                                        nodes = current.nodes,
-                                        links = current.links,
-                                        nodesDone = current.nodesDone,
-                                        selectedNodeIp = current.selectedNodeIp,
+                                        nodes = canceling.nodes,
+                                        links = canceling.links,
+                                        nodesDone = canceling.nodesDone,
+                                        selectedNodeIp = canceling.selectedNodeIp,
                                     )
                             }
 

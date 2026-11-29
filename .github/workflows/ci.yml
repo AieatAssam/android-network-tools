@@ -320,6 +320,12 @@ jobs:
       - name: Build Java and Kotlin for CodeQL
         # CodeQL's compiler tracer needs to observe javac/kotlinc. A cached
         # Gradle compilation produces a valid APK but no source extraction.
-        run: ./gradlew :app:assembleDebug --no-daemon --no-parallel --rerun-tasks --no-build-cache
+        # The repository heap limits are sized for an 8 GB development host. Compiling :app under
+        # the CodeQL tracer needs more than the 768 MB Kotlin daemon heap and ran out of memory
+        # intermittently, so this job raises both limits for the hosted runner.
+        run: >-
+          ./gradlew :app:assembleDebug --no-daemon --no-parallel --rerun-tasks --no-build-cache
+          -Pkotlin.daemon.jvmargs=-Xmx3g
+          "-Dorg.gradle.jvmargs=-Xmx3g -XX:MaxMetaspaceSize=1g -Dfile.encoding=UTF-8"
 
       - uses: github/codeql-action/analyze@7999b86c43a865dc79d8923397f35af22de63401 # v4

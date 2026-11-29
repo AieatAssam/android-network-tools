@@ -179,7 +179,7 @@ internal class NetworkBoundUdpExchange(
                 // its operation registration here without issuing a second close. A fatal Error
                 // can bypass that helper's Exception cleanup, so preserve the outer cleanup for it.
                 val released = created != null && (resources == null || resources.release(created))
-                if (released && failure !is Exception) runCatching { created?.close() }
+                if (created != null && released && failure !is Exception) runCatching { created.close() }
                 throw failure
             }
         try {
