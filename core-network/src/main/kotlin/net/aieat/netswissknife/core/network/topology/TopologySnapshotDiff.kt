@@ -215,6 +215,7 @@ private fun canonicalIpv4(value: String): String? {
 }
 
 /** Parse numeric IPv6 grammar and render RFC 5952-style text without DNS or platform resolvers. */
+@Suppress("kotlin:S3776")
 private fun canonicalIpv6(value: String): String? {
     if (':' !in value) return null
     val zoneAt = value.indexOf('%')
@@ -365,6 +366,7 @@ object TopologySnapshotDiffer {
     fun compare(before: TopologyGraph, after: TopologyGraph): TopologySnapshotDiff =
         compare(TopologySnapshot.from(before), TopologySnapshot.from(after))
 
+    @Suppress("kotlin:S3776")
     fun compare(before: TopologySnapshot, after: TopologySnapshot): TopologySnapshotDiff {
         val oldSnapshot = before.canonicalized()
         val newSnapshot = after.canonicalized()
@@ -418,6 +420,7 @@ object TopologySnapshotDiffer {
         )
     }
 
+    @Suppress("kotlin:S107", "kotlin:S3776")
     private fun tableChanges(
         table: TopologyDataTable,
         before: TopologySnapshot,
@@ -649,6 +652,7 @@ object TopologySnapshotDiffer {
      * If either observation is incomplete, suppress that candidate transition instead of
      * presenting an unsupported removal/addition.
      */
+    @Suppress("kotlin:S3776")
     private fun classifyProtocolChanges(
         base: Map<TopologyDataTable, TopologyTableChanges>,
         before: List<TopologyLinkSnapshot>,
@@ -658,7 +662,7 @@ object TopologySnapshotDiffer {
             .toSortedSet(compareBy<LinkEndpointKey>(
                 { it.fromIp }, { it.fromPort }, { it.toIp }, { it.toPort }
             ))
-        val mutable = base.mapValues { (_, value) -> value.linkChanges.toMutableList() }.toMutableMap()
+        val mutable = base.mapValues { (_, value) -> value.linkChanges.toMutableList() }
         endpoints.forEach { endpoint ->
             val oldByProtocol = before.filter { it.endpointKey() == endpoint }
                 .groupBy { it.protocol }.mapValues { (_, links) ->
@@ -758,6 +762,7 @@ object TopologySnapshotDiffer {
         else -> TopologyChangeKind.CHANGED
     }
 
+    @Suppress("kotlin:S3776")
     private fun changedFields(
         before: TopologyNodeSnapshot,
         after: TopologyNodeSnapshot

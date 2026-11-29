@@ -211,6 +211,8 @@ internal class SocketTlsHandshakeEngine(
             )
         }
 
+        // Only close() is forwarded; the socket is not a delegate for the whole interface.
+        @Suppress("kotlin:S6514")
         override fun close() = socket.close()
 
         private fun applicationProtocol(socket: SSLSocket): String? =
@@ -260,6 +262,8 @@ internal class SocketTlsHandshakeEngine(
             )
         }
 
+        // Only close() is forwarded; the socket is not a delegate for the whole interface.
+        @Suppress("kotlin:S6514")
         override fun close() = socket.close()
     }
 

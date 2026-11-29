@@ -362,6 +362,8 @@ private fun SubnetRangeInputs(
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
+// Example inputs offered as chips.
+@Suppress("kotlin:S1313")
 private fun SubnetExampleChips(onExampleSelected: (String) -> Unit) {
     val examples = listOf("192.168.1.0/24", "10.0.0.0/8", "172.16.0.0/12", "192.168.1.1/30", "0.0.0.0/0")
     FlowRow(

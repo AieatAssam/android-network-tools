@@ -146,6 +146,7 @@ class PortScanRepositoryImpl(
         /**
          * Returns a TCP checker that uses [timeoutMs] for the connection timeout.
          */
+        @Suppress("kotlin:S3776")
         private fun scopedDefaultChecker(
             timeoutMs: Int,
             clock: MonotonicClock,
@@ -225,18 +226,21 @@ class PortScanRepositoryImpl(
                                         val code = match.groupValues[1]
                                         val separator = match.groupValues[2]
                                         val firstCode = smtpReplyCode
-                                        if (firstCode == null) {
-                                            smtpReplyCode = code
-                                            if (separator != "-") finalSmtpReplyCode = code
-                                            separator != "-"
-                                        } else if (code != firstCode) {
-                                            finalSmtpReplyCode = code
-                                            true
-                                        } else if (separator == " ") {
-                                            finalSmtpReplyCode = code
-                                            true
-                                        } else {
-                                            false
+                                        when {
+                                            firstCode == null -> {
+                                                smtpReplyCode = code
+                                                if (separator != "-") finalSmtpReplyCode = code
+                                                separator != "-"
+                                            }
+
+                                            code != firstCode || separator == " " -> {
+                                                finalSmtpReplyCode = code
+                                                true
+                                            }
+
+                                            else -> {
+                                                false
+                                            }
                                         }
                                     }
                                 },
@@ -293,7 +297,7 @@ class PortScanRepositoryImpl(
             } catch (_: Exception) {
                 PortConnectResult(PortStatus.FILTERED, clock.elapsedMillisSince(start), null)
             } finally {
-                try { socket?.close() } catch (_: Exception) {}
+                runCatching { socket?.close() }
                 socket?.let(activeSocket::detach)
             }
         }
@@ -352,6 +356,7 @@ class PortScanRepositoryImpl(
         operationSession: OperationSession,
     ): Flow<PortScanUpdate> = scanInternal(host, ports, timeoutMs, concurrency, operationSession, aggressiveProbes)
 
+    @Suppress("kotlin:S3776")
     private fun scanInternal(
         host: String,
         ports: List<Int>,

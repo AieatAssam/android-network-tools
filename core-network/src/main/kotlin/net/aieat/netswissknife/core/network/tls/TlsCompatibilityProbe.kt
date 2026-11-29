@@ -166,6 +166,7 @@ internal object TlsServerFlightReader {
     private const val HANDSHAKE_SERVER_HELLO = 2
     private const val HANDSHAKE_CERTIFICATE = 11
 
+    @Suppress("kotlin:S3776")
     fun read(input: InputStream): TlsCapturedFlight {
         val pending = ByteArrayOutputStream()
         var total = 0

@@ -70,16 +70,33 @@ class TlsInspectorUseCase(
 
         val options = TlsInspectorOptions(params.probeProtocols, normalizedPin)
         val hasAdvancedOptions = params.probeProtocols || normalizedPin != null
-        return if (operationSession == null && !hasAdvancedOptions) {
-            repository.inspect(host, params.port, params.timeoutMs)
-        } else if (operationSession == null) {
-            repository.inspect(host, params.port, params.timeoutMs, options)
-        } else if (!hasAdvancedOptions) {
-            repository.inspect(host, params.port, params.timeoutMs, operationSession)
-        } else {
-            repository.inspect(host, params.port, params.timeoutMs, operationSession, options)
-        }
+        return inspect(host, params, operationSession, options.takeIf { hasAdvancedOptions })
     }
+
+    /** Calls the narrowest repository overload, so plain inspections keep the original call shape. */
+    private suspend fun inspect(
+        host: String,
+        params: TlsInspectorParams,
+        operationSession: OperationSession?,
+        options: TlsInspectorOptions?,
+    ): NetworkResult<TlsInspectorResult> =
+        when {
+            operationSession != null && options != null -> {
+                repository.inspect(host, params.port, params.timeoutMs, operationSession, options)
+            }
+
+            operationSession != null -> {
+                repository.inspect(host, params.port, params.timeoutMs, operationSession)
+            }
+
+            options != null -> {
+                repository.inspect(host, params.port, params.timeoutMs, options)
+            }
+
+            else -> {
+                repository.inspect(host, params.port, params.timeoutMs)
+            }
+        }
 
     private companion object {
         val SHA256_HEX_PATTERN = Regex("[0-9A-F]{64}")

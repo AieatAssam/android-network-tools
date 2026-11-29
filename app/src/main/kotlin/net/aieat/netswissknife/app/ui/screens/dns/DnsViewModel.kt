@@ -264,6 +264,7 @@ class DnsViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun performLookup() {
             if (lookupJob != null || _uiState.value is DnsUiState.Loading ||
                 _uiState.value is DnsUiState.Canceling

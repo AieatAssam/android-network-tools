@@ -196,6 +196,12 @@ REFACTOR: Clean up → ./gradlew test (all pass)
 > `ci.yml`, so lowering a floor to make a build pass is a change to a quality
 > gate and belongs in its own commit with a stated reason.
 
+> SonarCloud analyses the repository automatically and has no rule configuration in the
+> repo. Fix a finding where it is real. Where it is not, suppress it at the declaration with
+> `@Suppress("kotlin:Sxxxx")` and a one-line reason. Cognitive complexity (`kotlin:S3776`) is
+> suppressed per function without a reason: detekt already gates complexity and its baseline
+> tracks that debt, so do not add the suppression to new code to get past a finding.
+
 > Run only one Gradle invocation at a time on memory-constrained hosts.
 > `gradle.properties` pins `org.gradle.jvmargs=-Xmx1024m -XX:MaxMetaspaceSize=768m`, `kotlin.daemon.jvmargs=-Xmx768m`,
 > `org.gradle.parallel=false`, and `org.gradle.workers.max=1` for exactly this reason.

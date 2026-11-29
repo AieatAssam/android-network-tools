@@ -111,6 +111,8 @@ import net.aieat.netswissknife.core.network.speedtest.SpeedTestResult
 import net.aieat.netswissknife.core.network.speedtest.ThroughputResult
 import net.aieat.netswissknife.core.network.speedtest.ThroughputSample
 
+private const val ONE_DECIMAL_WITH_UNIT = "%.1f %s"
+
 private const val CLOUDFLARE_SPEED_URL = "https://speed.cloudflare.com"
 private val GAUGE_SCALE_STEPS_MBPS = intArrayOf(10, 25, 50, 100, 250, 500, 1_000, 2_500, 10_000)
 
@@ -656,9 +658,9 @@ private fun latencyStatGridEntries(stats: LatencyStats): List<Pair<String, Strin
     val msSuffix = stringResource(R.string.speedtest_ms_suffix)
     return listOf(
         stringResource(R.string.speedtest_latency_min) to "${stats.minMs} $msSuffix",
-        stringResource(R.string.speedtest_latency_avg) to "%.1f %s".format(stats.avgMs, msSuffix),
+        stringResource(R.string.speedtest_latency_avg) to ONE_DECIMAL_WITH_UNIT.format(stats.avgMs, msSuffix),
         stringResource(R.string.speedtest_latency_max) to "${stats.maxMs} $msSuffix",
-        stringResource(R.string.speedtest_latency_jitter) to "%.1f %s".format(stats.jitterMs, msSuffix),
+        stringResource(R.string.speedtest_latency_jitter) to ONE_DECIMAL_WITH_UNIT.format(stats.jitterMs, msSuffix),
     )
 }
 
@@ -896,7 +898,7 @@ private fun MiniResultCard(
             }
             Spacer(Modifier.height(4.dp))
             Text(
-                text = "%.1f %s".format(valueMbps, stringResource(R.string.speedtest_mbps_suffix)),
+                text = ONE_DECIMAL_WITH_UNIT.format(valueMbps, stringResource(R.string.speedtest_mbps_suffix)),
                 style = MaterialTheme.typography.titleLarge,
                 fontWeight = FontWeight.Bold,
                 color = accentColor,
@@ -1030,8 +1032,8 @@ private fun ThroughputResultCard(
             Spacer(Modifier.height(12.dp))
             StatGrid(
                 listOf(
-                    stringResource(R.string.speedtest_avg_speed) to "%.1f %s".format(result.avgMbps, stringResource(R.string.speedtest_mbps_suffix)),
-                    stringResource(R.string.speedtest_peak_speed) to "%.1f %s".format(result.peakMbps, stringResource(R.string.speedtest_mbps_suffix)),
+                    stringResource(R.string.speedtest_avg_speed) to ONE_DECIMAL_WITH_UNIT.format(result.avgMbps, stringResource(R.string.speedtest_mbps_suffix)),
+                    stringResource(R.string.speedtest_peak_speed) to ONE_DECIMAL_WITH_UNIT.format(result.peakMbps, stringResource(R.string.speedtest_mbps_suffix)),
                     stringResource(R.string.speedtest_data_transferred) to formatBytesSi(result.bytesTransferred),
                 ),
             )

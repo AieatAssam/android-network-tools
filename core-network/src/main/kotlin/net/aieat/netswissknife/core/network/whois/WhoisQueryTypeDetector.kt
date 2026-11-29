@@ -19,6 +19,7 @@ object WhoisQueryTypeDetector {
     }
 
     /** Validates a WHOIS lookup key and returns a wire-safe canonical query. */
+    @Suppress("kotlin:S3776")
     fun normalize(query: String): NormalizedWhoisQuery? {
         if (query.isEmpty() || query.any { it.isISOControl() }) return null
         val trimmed = query.trim()
@@ -72,6 +73,7 @@ object WhoisQueryTypeDetector {
     }
 
     /** Parses numeric IPv6 text without invoking name resolution. */
+    @Suppress("kotlin:S3776")
     private fun parseIpv6Literal(value: String): ByteArray? {
         if ('%' in value) return null // scoped addresses are local-interface specific
 

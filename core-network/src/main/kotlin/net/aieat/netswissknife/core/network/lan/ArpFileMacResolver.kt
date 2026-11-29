@@ -14,6 +14,8 @@ class ArpFileMacResolver(
     override val supported: Boolean
         get() = table.supported
 
+    // The table is read lazily, so it cannot be a header delegate.
+    @Suppress("kotlin:S6514")
     override suspend fun resolve(ip: String): String? = table.resolve(ip)
 
     /** Captures the current kernel table once for the post-probe enrichment pass. */

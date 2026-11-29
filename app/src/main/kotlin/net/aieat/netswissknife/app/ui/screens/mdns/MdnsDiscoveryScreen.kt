@@ -827,7 +827,7 @@ internal fun filterMdnsServices(
  * The results part of the list as lazy items. Each group header and each service has a stable key,
  * so a refresh that adds or reorders services does not rebuild the rows that did not change.
  */
-@Suppress("LongParameterList")
+@Suppress("LongParameterList", "kotlin:S107")
 private fun LazyListScope.serviceResultItems(
     uiState: MdnsDiscoveryUiState,
     filteredByType: Map<String, List<DiscoveredService>>,

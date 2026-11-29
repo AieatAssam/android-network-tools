@@ -12,6 +12,7 @@ fun interface MonotonicClock {
 }
 
 /** Production clock backed by the JVM's monotonic timer. */
+@Suppress("kotlin:S6516") // A named object keeps a stable type name.
 object SystemMonotonicClock : MonotonicClock {
     override fun nowNanos(): Long = System.nanoTime()
 }

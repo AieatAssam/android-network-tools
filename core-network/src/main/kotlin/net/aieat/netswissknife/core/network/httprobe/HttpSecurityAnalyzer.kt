@@ -1,5 +1,16 @@
 package net.aieat.netswissknife.core.network.httprobe
 
+private const val HSTS_HEADER = "Strict-Transport-Security"
+private const val CSP_HEADER = "Content-Security-Policy"
+private const val X_FRAME_OPTIONS_HEADER = "X-Frame-Options"
+private const val X_CONTENT_TYPE_OPTIONS_HEADER = "X-Content-Type-Options"
+private const val REFERRER_POLICY_HEADER = "Referrer-Policy"
+private const val PERMISSIONS_POLICY_HEADER = "Permissions-Policy"
+private const val COOP_HEADER = "Cross-Origin-Opener-Policy"
+private const val COEP_HEADER = "Cross-Origin-Embedder-Policy"
+private const val SCRIPT_SRC = "script-src"
+private const val DEFAULT_SRC = "default-src"
+
 object HttpSecurityAnalyzer {
     fun analyze(
         responseHeaders: Map<String, List<String>>,
@@ -73,10 +84,10 @@ object HttpSecurityAnalyzer {
         headers: Map<String, List<String>>,
         isHttps: Boolean,
     ): SecurityHeaderCheck {
-        val rawHeaderValues = rawValues(headers, "Strict-Transport-Security")
+        val rawHeaderValues = rawValues(headers, HSTS_HEADER)
         if (!isHttps && rawHeaderValues.isNotEmpty()) {
             return SecurityHeaderCheck(
-                headerName = "Strict-Transport-Security",
+                headerName = HSTS_HEADER,
                 value = joined(rawHeaderValues.filter(String::isNotBlank)),
                 rating = SecurityRating.INFO,
                 description = "Browsers ignore HSTS received over HTTP.",
@@ -108,7 +119,7 @@ object HttpSecurityAnalyzer {
         when {
             value != null && maxAge != null && maxAge >= HSTS_STRONG_MAX_AGE_SECONDS -> {
                 SecurityHeaderCheck(
-                    headerName = "Strict-Transport-Security",
+                    headerName = HSTS_HEADER,
                     value = value,
                     rating = SecurityRating.PASS,
                     description =
@@ -119,7 +130,7 @@ object HttpSecurityAnalyzer {
 
             value != null && maxAge != null -> {
                 SecurityHeaderCheck(
-                    headerName = "Strict-Transport-Security",
+                    headerName = HSTS_HEADER,
                     value = value,
                     rating = SecurityRating.WARN,
                     description = "HSTS max-age is shorter than one year.",
@@ -129,7 +140,7 @@ object HttpSecurityAnalyzer {
 
             value != null -> {
                 SecurityHeaderCheck(
-                    headerName = "Strict-Transport-Security",
+                    headerName = HSTS_HEADER,
                     value = value,
                     rating = SecurityRating.WARN,
                     description = "HSTS does not contain a valid max-age directive.",
@@ -139,7 +150,7 @@ object HttpSecurityAnalyzer {
 
             !isHttps -> {
                 SecurityHeaderCheck(
-                    headerName = "Strict-Transport-Security",
+                    headerName = HSTS_HEADER,
                     value = null,
                     rating = SecurityRating.INFO,
                     description = "HSTS only applies to HTTPS responses.",
@@ -148,7 +159,7 @@ object HttpSecurityAnalyzer {
 
             else -> {
                 SecurityHeaderCheck(
-                    headerName = "Strict-Transport-Security",
+                    headerName = HSTS_HEADER,
                     value = null,
                     rating = SecurityRating.FAIL,
                     description = "HSTS not set - browsers may downgrade connections to HTTP.",
@@ -157,7 +168,7 @@ object HttpSecurityAnalyzer {
         }
 
     private fun checkContentSecurityPolicy(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val rawEnforcedValues = rawValues(headers, "Content-Security-Policy")
+        val rawEnforcedValues = rawValues(headers, CSP_HEADER)
         val enforcedValues = rawEnforcedValues.filter(String::isNotBlank)
         val reportOnly = joined(values(headers, "Content-Security-Policy-Report-Only"))
         val value = joined(enforcedValues)
@@ -165,7 +176,7 @@ object HttpSecurityAnalyzer {
             val hasMalformedDuplicate = rawEnforcedValues.size != enforcedValues.size
             val weakDirective = hasMalformedDuplicate || enforcedValues.any(::hasUnsafeEffectiveScriptSource)
             SecurityHeaderCheck(
-                headerName = "Content-Security-Policy",
+                headerName = CSP_HEADER,
                 value = value,
                 rating = if (weakDirective) SecurityRating.WARN else SecurityRating.PASS,
                 description =
@@ -185,7 +196,7 @@ object HttpSecurityAnalyzer {
             )
         } else if (reportOnly != null) {
             SecurityHeaderCheck(
-                headerName = "Content-Security-Policy",
+                headerName = CSP_HEADER,
                 value = reportOnly,
                 rating = SecurityRating.INFO,
                 description = "Only a report-only CSP is set; it does not enforce restrictions.",
@@ -193,7 +204,7 @@ object HttpSecurityAnalyzer {
             )
         } else {
             SecurityHeaderCheck(
-                headerName = "Content-Security-Policy",
+                headerName = CSP_HEADER,
                 value = null,
                 rating = SecurityRating.WARN,
                 description = "No CSP header - the site may be vulnerable to XSS attacks.",
@@ -202,14 +213,14 @@ object HttpSecurityAnalyzer {
     }
 
     private fun checkXFrameOptions(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val xfoValues = rawValues(headers, "X-Frame-Options").map(String::trim)
+        val xfoValues = rawValues(headers, X_FRAME_OPTIONS_HEADER).map(String::trim)
         val value = joined(xfoValues)
-        val enforcedCsp = rawValues(headers, "Content-Security-Policy")
+        val enforcedCsp = rawValues(headers, CSP_HEADER)
         val frameAncestors = hasProtectiveFrameAncestors(enforcedCsp)
         return when {
             xfoValues.isEmpty() && frameAncestors -> {
                 SecurityHeaderCheck(
-                    headerName = "X-Frame-Options",
+                    headerName = X_FRAME_OPTIONS_HEADER,
                     value = null,
                     rating = SecurityRating.PASS,
                     description = "CSP frame-ancestors provides clickjacking protection.",
@@ -220,7 +231,7 @@ object HttpSecurityAnalyzer {
             xfoValues.size == 1 &&
                 xfoValues.single().let { it.equals("DENY", true) || it.equals("SAMEORIGIN", true) } -> {
                 SecurityHeaderCheck(
-                    headerName = "X-Frame-Options",
+                    headerName = X_FRAME_OPTIONS_HEADER,
                     value = value,
                     rating = SecurityRating.PASS,
                     description = "Clickjacking protection is enabled.",
@@ -229,7 +240,7 @@ object HttpSecurityAnalyzer {
 
             xfoValues.isNotEmpty() -> {
                 SecurityHeaderCheck(
-                    headerName = "X-Frame-Options",
+                    headerName = X_FRAME_OPTIONS_HEADER,
                     value = value,
                     rating = SecurityRating.WARN,
                     description = "X-Frame-Options is present but the value '$value' may not provide full protection.",
@@ -238,7 +249,7 @@ object HttpSecurityAnalyzer {
 
             else -> {
                 SecurityHeaderCheck(
-                    headerName = "X-Frame-Options",
+                    headerName = X_FRAME_OPTIONS_HEADER,
                     value = null,
                     rating = SecurityRating.FAIL,
                     description = "No X-Frame-Options - page may be embeddable in iframes (clickjacking risk).",
@@ -265,18 +276,18 @@ object HttpSecurityAnalyzer {
     }
 
     private fun checkXContentTypeOptions(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val headerValues = rawValues(headers, "X-Content-Type-Options")
+        val headerValues = rawValues(headers, X_CONTENT_TYPE_OPTIONS_HEADER)
         val value = joined(headerValues)
         return if (headerValues.size == 1 && headerValues.single().equals("nosniff", ignoreCase = true)) {
             SecurityHeaderCheck(
-                headerName = "X-Content-Type-Options",
+                headerName = X_CONTENT_TYPE_OPTIONS_HEADER,
                 value = value,
                 rating = SecurityRating.PASS,
                 description = "MIME sniffing is disabled.",
             )
         } else {
             SecurityHeaderCheck(
-                headerName = "X-Content-Type-Options",
+                headerName = X_CONTENT_TYPE_OPTIONS_HEADER,
                 value = value,
                 rating = SecurityRating.FAIL,
                 description = "No 'nosniff' directive - browsers may MIME-sniff responses.",
@@ -285,7 +296,7 @@ object HttpSecurityAnalyzer {
     }
 
     private fun checkReferrerPolicy(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val headerValues = rawValues(headers, "Referrer-Policy")
+        val headerValues = rawValues(headers, REFERRER_POLICY_HEADER)
         val value = joined(headerValues)
         val strictValues =
             setOf(
@@ -298,7 +309,7 @@ object HttpSecurityAnalyzer {
         return when {
             headerValues.size == 1 && headerValues.single().lowercase() in strictValues -> {
                 SecurityHeaderCheck(
-                    headerName = "Referrer-Policy",
+                    headerName = REFERRER_POLICY_HEADER,
                     value = value,
                     rating = SecurityRating.PASS,
                     description = "Referrer policy is set to a privacy-preserving value.",
@@ -307,7 +318,7 @@ object HttpSecurityAnalyzer {
 
             value != null -> {
                 SecurityHeaderCheck(
-                    headerName = "Referrer-Policy",
+                    headerName = REFERRER_POLICY_HEADER,
                     value = value,
                     rating = SecurityRating.WARN,
                     description = "Referrer-Policy is set to '$value' which may leak URL data.",
@@ -316,7 +327,7 @@ object HttpSecurityAnalyzer {
 
             else -> {
                 SecurityHeaderCheck(
-                    headerName = "Referrer-Policy",
+                    headerName = REFERRER_POLICY_HEADER,
                     value = null,
                     rating = SecurityRating.WARN,
                     description = "No Referrer-Policy - referrer data may be sent to third parties.",
@@ -326,18 +337,18 @@ object HttpSecurityAnalyzer {
     }
 
     private fun checkPermissionsPolicy(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val headerValues = rawValues(headers, "Permissions-Policy")
+        val headerValues = rawValues(headers, PERMISSIONS_POLICY_HEADER)
         val value = joined(headerValues)
         return if (headerValues.size == 1 && headerValues.single().isNotBlank()) {
             SecurityHeaderCheck(
-                headerName = "Permissions-Policy",
+                headerName = PERMISSIONS_POLICY_HEADER,
                 value = value,
                 rating = SecurityRating.PASS,
                 description = "Permissions Policy restricts browser feature access.",
             )
         } else {
             SecurityHeaderCheck(
-                headerName = "Permissions-Policy",
+                headerName = PERMISSIONS_POLICY_HEADER,
                 value = value,
                 rating = SecurityRating.WARN,
                 description =
@@ -351,13 +362,13 @@ object HttpSecurityAnalyzer {
     }
 
     private fun checkCrossOriginOpenerPolicy(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val headerValues = rawValues(headers, "Cross-Origin-Opener-Policy")
+        val headerValues = rawValues(headers, COOP_HEADER)
         val value = joined(headerValues)
         return when {
             headerValues.size == 1 &&
                 headerValues.single().lowercase() in setOf("same-origin", "same-origin-allow-popups") -> {
                 SecurityHeaderCheck(
-                    headerName = "Cross-Origin-Opener-Policy",
+                    headerName = COOP_HEADER,
                     value = value,
                     rating = SecurityRating.PASS,
                     description = "COOP isolates the browsing context, mitigating cross-origin attacks like Spectre.",
@@ -366,7 +377,7 @@ object HttpSecurityAnalyzer {
 
             value != null -> {
                 SecurityHeaderCheck(
-                    headerName = "Cross-Origin-Opener-Policy",
+                    headerName = COOP_HEADER,
                     value = value,
                     rating = SecurityRating.WARN,
                     description = "COOP is set to '$value', which does not isolate the browsing context.",
@@ -375,7 +386,7 @@ object HttpSecurityAnalyzer {
 
             else -> {
                 SecurityHeaderCheck(
-                    headerName = "Cross-Origin-Opener-Policy",
+                    headerName = COOP_HEADER,
                     value = null,
                     rating = SecurityRating.WARN,
                     description = "No Cross-Origin-Opener-Policy - the page can be accessed by cross-origin windows.",
@@ -385,21 +396,21 @@ object HttpSecurityAnalyzer {
     }
 
     private fun checkCrossOriginEmbedderPolicy(headers: Map<String, List<String>>): SecurityHeaderCheck {
-        val headerValues = rawValues(headers, "Cross-Origin-Embedder-Policy")
+        val headerValues = rawValues(headers, COEP_HEADER)
         val value = joined(headerValues)
         return if (
             headerValues.size == 1 &&
             headerValues.single().lowercase() in setOf("require-corp", "credentialless")
         ) {
             SecurityHeaderCheck(
-                headerName = "Cross-Origin-Embedder-Policy",
+                headerName = COEP_HEADER,
                 value = value,
                 rating = SecurityRating.PASS,
                 description = "COEP prevents the document from loading cross-origin resources that don't grant it.",
             )
         } else {
             SecurityHeaderCheck(
-                headerName = "Cross-Origin-Embedder-Policy",
+                headerName = COEP_HEADER,
                 value = value,
                 rating = SecurityRating.INFO,
                 description =
@@ -452,8 +463,8 @@ object HttpSecurityAnalyzer {
         }
         val effectiveInlineSources =
             listOf(
-                effective("script-src-elem", "script-src", "default-src"),
-                effective("script-src-attr", "script-src", "default-src"),
+                effective("script-src-elem", SCRIPT_SRC, DEFAULT_SRC),
+                effective("script-src-attr", SCRIPT_SRC, DEFAULT_SRC),
             )
         val unsafeInline =
             effectiveInlineSources.any { sources ->
@@ -463,7 +474,7 @@ object HttpSecurityAnalyzer {
                     normalized.none(::isNonceOrHashSource)
             }
         val effectiveEvalSources =
-            effective("script-src", "default-src")
+            effective(SCRIPT_SRC, DEFAULT_SRC)
                 .map { it.lowercase() }
         val unsafeEval = "'unsafe-eval'" in effectiveEvalSources
         return unsafeInline || unsafeEval
@@ -502,6 +513,9 @@ object HttpSecurityAnalyzer {
 
     private const val HSTS_STRONG_MAX_AGE_SECONDS = 31_536_000L
     private val HSTS_MAX_AGE = Regex("max-age\\s*=\\s*(?:\"([0-9]+)\"|([0-9]+))", RegexOption.IGNORE_CASE)
+
+    // One pattern per rule; splitting it would let the parts drift apart. Covered by tests.
+    @Suppress("kotlin:S5843")
     private val FRAME_ANCESTOR_HOST_SOURCE =
         Regex(
             "(?:https?://)?[a-z0-9](?:[a-z0-9-]*[a-z0-9])?" +

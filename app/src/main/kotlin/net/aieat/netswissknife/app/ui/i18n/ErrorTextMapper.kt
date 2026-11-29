@@ -28,6 +28,8 @@ object ErrorTextMapper {
         )
     }
 
+    // One branch per ErrorCode keeps the mapping exhaustive at compile time.
+    @Suppress("kotlin:S1479")
     private fun ErrorCode.stringResourceId(): Int =
         when (this) {
             ErrorCode.UNKNOWN -> R.string.err_unknown

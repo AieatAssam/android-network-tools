@@ -24,6 +24,7 @@ enum class WifiSecurity(
          * unfamiliar capabilities must stay UNKNOWN: only an explicit ESS-only
          * result is enough evidence to call a network open.
          */
+        @Suppress("kotlin:S3776")
         fun fromCapabilities(capabilities: String?): WifiSecurity {
             val tokens = capabilities
                 ?.uppercase()

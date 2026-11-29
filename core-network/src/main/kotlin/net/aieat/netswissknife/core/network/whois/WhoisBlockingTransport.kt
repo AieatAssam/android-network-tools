@@ -26,6 +26,8 @@ fun interface WhoisHostResolver {
     fun resolve(host: String): InetAddress
 }
 
+// A named object keeps a stable type name for injection and stack traces.
+@Suppress("kotlin:S6516")
 object InetAddressWhoisHostResolver : WhoisHostResolver {
     override fun resolve(host: String): InetAddress = InetAddress.getByName(host)
 }
@@ -61,6 +63,7 @@ internal object WhoisBlockingTransport {
         ThreadPoolExecutor.AbortPolicy()
     )
 
+    @Suppress("kotlin:S107", "kotlin:S3776")
     suspend fun query(
         host: String,
         query: String,

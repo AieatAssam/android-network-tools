@@ -15,6 +15,8 @@ class ContinuousPingUseCase(private val repository: PingRepository) {
     operator fun invoke(params: ContinuousPingParams, session: OperationSession): Flow<PingFlowResult> =
         execute(params, session)
 
+    // Default options still use the original call shape for one release.
+    @Suppress("kotlin:S1874")
     private fun execute(params: ContinuousPingParams, session: OperationSession?): Flow<PingFlowResult> {
         val trimmedHost = HostValidator.normalize(params.host) ?: params.host.trim()
         val error = validatePingCommon(

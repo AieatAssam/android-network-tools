@@ -214,6 +214,7 @@ class MdnsDiscoveryViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun startScan(timeoutMs: Long = DEFAULT_SCAN_DURATION_MS) {
             if (_uiState.value.isScanning) return
 

@@ -106,7 +106,7 @@ private class OkHttpEngineCall(
                         val value = response.headers.value(index)
                         val prior = entries.firstOrNull { it.key.equals(name, ignoreCase = true) }?.key
                         val key = prior ?: name
-                        put(key, get(key).orEmpty() + value)
+                        this[key] = this[key].orEmpty() + value
                     }
                 }
                 val result = HttpEngineResponse(

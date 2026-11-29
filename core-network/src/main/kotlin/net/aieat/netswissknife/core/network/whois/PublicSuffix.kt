@@ -82,6 +82,7 @@ object PublicSuffix {
         val icann: RuleSet,
         val privateRules: RuleSet,
     ) {
+        @Suppress("kotlin:S3776")
         fun registrableDomain(labels: List<String>, includePrivate: Boolean): String {
             // PSL algorithm's prevailing rule when there is no explicit match.
             var publicSuffixLength = 1

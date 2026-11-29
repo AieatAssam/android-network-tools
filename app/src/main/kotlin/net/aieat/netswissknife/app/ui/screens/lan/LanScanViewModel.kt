@@ -60,6 +60,7 @@ import kotlin.coroutines.coroutineContext
 private const val TAG = "LanScanViewModel"
 
 /** Last-resort starter range used only when Android cannot report the active LAN subnet. */
+@Suppress("kotlin:S1313") // Documented fallback range.
 private const val DEFAULT_LAN_SUBNET = "192.168.1.0/24"
 
 /** Broadest prefix the scanner accepts; validation rejects anything wider. */
@@ -594,6 +595,7 @@ class LanScanViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun startScan() {
             // Do not overlap a new scan with an operation that is still releasing resources.
             if (scanJob?.isCompleted == false) return

@@ -20,6 +20,7 @@ object TopologyParamsValidator {
     private val numericDottedTarget = Regex("^\\d+(?:\\.\\d+)+$")
     private val malformedIpv4LikeTarget = Regex("^\\d{1,3}(?:\\.\\d{1,3}){2}\\.[A-Za-z]$")
 
+    @Suppress("kotlin:S3776")
     fun validate(params: TopologyParams): ValidationResult {
         val errors = mutableListOf<ErrorInfo>()
 

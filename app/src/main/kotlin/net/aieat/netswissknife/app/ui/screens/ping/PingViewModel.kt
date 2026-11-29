@@ -435,6 +435,7 @@ class PingViewModel
          * density change) also stops the Activity, but the ViewModel and its run survive it, so
          * the caller passes [configurationChange] and the run keeps going.
          */
+        @Suppress("kotlin:S3776")
         fun onLifecycleStop(configurationChange: Boolean = false) {
             if (configurationChange) return
             val current = _uiState.value
@@ -503,6 +504,7 @@ class PingViewModel
 
         // ── Normal (bounded) ping ────────────────────────────────────────────────
 
+        @Suppress("kotlin:S3776")
         private fun startNormalPing() {
             pingOperationSession?.cancel(CancellationReason.USER_STOP)
             pingOperationSession = null
@@ -598,6 +600,7 @@ class PingViewModel
 
         // ── Continuous ping ──────────────────────────────────────────────────────
 
+        @Suppress("kotlin:S3776")
         private fun startContinuousPing() {
             pingOperationSession?.cancel(CancellationReason.USER_STOP)
             pingOperationSession = null

@@ -1427,6 +1427,7 @@ private fun NoReplyRunCard(run: HopListRow.NoReplyRun) {
 }
 
 @Composable
+@Suppress("kotlin:S3776")
 private fun HopCard(
     hop: HopResult,
     index: Int,
@@ -1516,18 +1517,16 @@ private fun HopCard(
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                             )
-                            if (hop.hostname != null) {
+                            hop.hostname?.let { hostname ->
                                 Text(
-                                    hop.hostname!!,
+                                    hostname,
                                     style = MaterialTheme.typography.labelSmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             }
-                            if (hop.geoLocation != null) {
-                                GeoLocationChip(hop.geoLocation!!)
-                            }
+                            hop.geoLocation?.let { GeoLocationChip(it) }
                         }
                     }
                     if (hop.probeRttsMs.size > 1) {

@@ -115,6 +115,7 @@ data class OperationAvailability(
          * reaches this target, so target-route presence remains unknown. A fully empty
          * status is the only definitive no-route signal this seam can provide.
          */
+        @Suppress("kotlin:S1125") // Tri-state: null means unknown, false means known absent.
         fun classifyObserved(
             target: OperationTarget,
             status: NetworkStatus,

@@ -6,6 +6,6 @@ package net.aieat.netswissknife.core.domain
  * @param Params input type (use [Unit] for no parameters)
  * @param Result output type
  */
-interface UseCase<in Params, out Result> {
+fun interface UseCase<in Params, out Result> {
     suspend operator fun invoke(params: Params): Result
 }

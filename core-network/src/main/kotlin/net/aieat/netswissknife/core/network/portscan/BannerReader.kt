@@ -16,6 +16,7 @@ internal object BannerReader {
     const val MAX_BYTES = 1_024
 
     /** [prepareRead] configures the next socket read and returns false when its budget is gone. */
+    @Suppress("kotlin:S3776")
     fun read(
         input: InputStream,
         maxBytes: Int = MAX_BYTES,

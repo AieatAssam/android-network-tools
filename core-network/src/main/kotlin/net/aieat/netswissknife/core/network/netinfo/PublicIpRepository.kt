@@ -3,7 +3,7 @@ package net.aieat.netswissknife.core.network.netinfo
 import net.aieat.netswissknife.core.network.NetworkResult
 
 /** Asks an external service which public address this device uses for one IP family. */
-interface PublicIpRepository {
+fun interface PublicIpRepository {
     /** Performs one explicit request. Callers must only invoke this from a user action. */
     suspend fun fetch(family: IpFamily): NetworkResult<String>
 }

@@ -26,7 +26,7 @@ data class OuiMatch(
 )
 
 /** Read-only view of the IEEE OUI registry. The bundled database implements it. */
-interface OuiRegistry {
+fun interface OuiRegistry {
     /**
      * Longest registered block for [hexDigits], which are hex without separators (either case) and
      * are either a 6-digit OUI prefix or a full 12-digit MAC. Returns null when nothing is registered

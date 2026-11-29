@@ -73,6 +73,8 @@ import net.aieat.netswissknife.app.ui.components.ToolHeroHeader
 import net.aieat.netswissknife.app.ui.screens.wifi.WifiRefreshIntervalPicker
 import net.aieat.netswissknife.app.ui.theme.AppMotion
 
+private const val LICENSE_APACHE_2 = "Apache 2.0"
+
 object SettingsScreenTestTags {
     const val DEFAULT_CONCURRENCY_SLIDER = "settings_default_concurrency_slider"
 }
@@ -680,16 +682,16 @@ private data class LibraryInfo(
 
 private val THIRD_PARTY_LIBRARIES =
     listOf(
-        LibraryInfo("AndroidX and Jetpack Compose", "Apache 2.0"),
-        LibraryInfo("AndroidX DataStore", "Apache 2.0"),
-        LibraryInfo("Dagger Hilt", "Apache 2.0"),
-        LibraryInfo("Kotlin Coroutines", "Apache 2.0"),
-        LibraryInfo("Kotlinx Serialization", "Apache 2.0"),
-        LibraryInfo("OkHttp (local fork)", "Apache 2.0"),
-        LibraryInfo("Okio", "Apache 2.0"),
+        LibraryInfo("AndroidX and Jetpack Compose", LICENSE_APACHE_2),
+        LibraryInfo("AndroidX DataStore", LICENSE_APACHE_2),
+        LibraryInfo("Dagger Hilt", LICENSE_APACHE_2),
+        LibraryInfo("Kotlin Coroutines", LICENSE_APACHE_2),
+        LibraryInfo("Kotlinx Serialization", LICENSE_APACHE_2),
+        LibraryInfo("OkHttp (local fork)", LICENSE_APACHE_2),
+        LibraryInfo("Okio", LICENSE_APACHE_2),
         LibraryInfo("dnsjava", "BSD 3-Clause", DNSJAVA_COPYRIGHT),
-        LibraryInfo("SNMP4J", "Apache 2.0"),
-        LibraryInfo("icmpenguin", "Apache 2.0"),
+        LibraryInfo("SNMP4J", LICENSE_APACHE_2),
+        LibraryInfo("icmpenguin", LICENSE_APACHE_2),
     )
 
 @Composable

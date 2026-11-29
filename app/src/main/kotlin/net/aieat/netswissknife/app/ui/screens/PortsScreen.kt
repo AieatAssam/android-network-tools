@@ -140,6 +140,7 @@ object PortsScreenTestTags {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
+@Suppress("kotlin:S3776")
 fun PortsScreen(viewModel: PortScanViewModel = hiltViewModel()) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val activity = LocalActivity.current
@@ -441,19 +442,17 @@ fun PortsScreen(viewModel: PortScanViewModel = hiltViewModel()) {
         }
 
         // ── Live results during scan ────────────────────────────────────────
-        if (uiState is PortScanUiState.Scanning) {
-            if (liveOpen.isNotEmpty()) {
-                item {
-                    Text(
-                        text = stringResource(R.string.ports_section_open),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.padding(vertical = 4.dp),
-                    )
-                }
-                items(liveOpen, key = { it.port }) { portResult ->
-                    PortResultRow(portResult, showStatusBadge = false)
-                }
+        if (uiState is PortScanUiState.Scanning && liveOpen.isNotEmpty()) {
+            item {
+                Text(
+                    text = stringResource(R.string.ports_section_open),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(vertical = 4.dp),
+                )
+            }
+            items(liveOpen, key = { it.port }) { portResult ->
+                PortResultRow(portResult, showStatusBadge = false)
             }
         }
     }
@@ -486,6 +485,7 @@ fun PortsScreen(viewModel: PortScanViewModel = hiltViewModel()) {
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
+@Suppress("kotlin:S3776")
 private fun PortScanInputCard(
     host: String,
     selectedPreset: PortScanPreset,

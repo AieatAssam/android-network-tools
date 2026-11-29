@@ -723,7 +723,6 @@ private fun TlsSuccessContent(result: TlsInspectorResult) {
                 }
             CertificateCard(
                 cert = cert,
-                index = index,
                 certLabel = certLabel,
                 expandedByDefault = index == 0,
             )
@@ -951,16 +950,12 @@ private fun ChainIssueRow(
 @Composable
 private fun verdictDetail(result: TlsInspectorResult): String {
     val trusted = result.isConnectionTrusted
-    return if (!result.handshakeCompleted) {
-        stringResource(R.string.tls_verdict_capture_only)
-    } else if (trusted && result.pinMatch == true) {
-        stringResource(R.string.tls_verdict_trusted_pinned)
-    } else if (trusted) {
-        stringResource(R.string.tls_verdict_trusted)
-    } else if (result.chainIssues.isNotEmpty()) {
-        stringResource(R.string.tls_verdict_untrusted_findings)
-    } else {
-        stringResource(R.string.tls_verdict_untrusted_generic)
+    return when {
+        !result.handshakeCompleted -> stringResource(R.string.tls_verdict_capture_only)
+        trusted && result.pinMatch == true -> stringResource(R.string.tls_verdict_trusted_pinned)
+        trusted -> stringResource(R.string.tls_verdict_trusted)
+        result.chainIssues.isNotEmpty() -> stringResource(R.string.tls_verdict_untrusted_findings)
+        else -> stringResource(R.string.tls_verdict_untrusted_generic)
     }
 }
 
@@ -984,7 +979,6 @@ private fun verdictChipColors(trusted: Boolean): ChipColors {
 @Composable
 private fun CertificateCard(
     cert: TlsCertificate,
-    index: Int,
     certLabel: String,
     expandedByDefault: Boolean,
 ) {

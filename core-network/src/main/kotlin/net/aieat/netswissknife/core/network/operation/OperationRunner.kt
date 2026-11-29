@@ -56,6 +56,7 @@ object OperationRunner {
     }
 
     @OptIn(InternalCoroutinesApi::class)
+    @Suppress("kotlin:S3776")
     suspend fun <T> run(
         session: OperationSession,
         block: suspend OperationContext.() -> T,
@@ -104,7 +105,7 @@ object OperationRunner {
             }
 
             var primaryFailure: Throwable? = null
-            var surfacedCleanupFailure: Throwable? = null
+            val surfacedCleanupFailure: Throwable?
             var result: T? = null
             try {
                 result =

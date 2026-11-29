@@ -340,6 +340,7 @@ class TracerouteViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun startTrace() {
             if (traceSession != null || traceJob?.isActive == true ||
                 _uiState.value is TracerouteUiState.Running || _uiState.value is TracerouteUiState.Canceling

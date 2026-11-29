@@ -82,6 +82,7 @@ class TlsInspectorRepositoryImpl(
         operationSession: OperationSession,
     ): NetworkResult<TlsInspectorResult> = inspect(host, port, timeoutMs, operationSession, TlsInspectorOptions())
 
+    @Suppress("kotlin:S3776")
     override suspend fun inspect(
         host: String,
         port: Int,

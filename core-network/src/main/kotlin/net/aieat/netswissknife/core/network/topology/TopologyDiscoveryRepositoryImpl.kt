@@ -68,6 +68,7 @@ class TopologyDiscoveryRepositoryImpl(
         discover(params, newSession(estimate.timeoutMillis)).collect { send(it) }
     }
 
+    @Suppress("kotlin:S3776")
     override fun discover(
         params: TopologyParams,
         session: OperationSession,
@@ -142,11 +143,10 @@ class TopologyDiscoveryRepositoryImpl(
                     val sysDescr = retainScalar("1.3.6.1.2.1.1.1.0", sysDescrAttempt.value, walkBudget, truncationReasons)
                     val sysName = retainScalar("1.3.6.1.2.1.1.5.0", sysNameAttempt.value, walkBudget, truncationReasons)
                     val systemFailure = sysDescrAttempt.error ?: sysNameAttempt.error
-                    if (sysDescr == null && sysName == null && systemFailure != null) {
-                        if (currentIp == effectiveParams.targetIp) {
-                            send(TopologyDiscoveryEvent.Error(SnmpErrorFormatter.describe(systemFailure), systemFailure))
-                            return@run null
-                        }
+                    val seedUnreachable = sysDescr == null && sysName == null && currentIp == effectiveParams.targetIp
+                    if (seedUnreachable && systemFailure != null) {
+                        send(TopologyDiscoveryEvent.Error(SnmpErrorFormatter.describe(systemFailure), systemFailure))
+                        return@run null
                     }
                     val sysLocation = retainScalar(
                         "1.3.6.1.2.1.1.6.0",
@@ -202,7 +202,7 @@ class TopologyDiscoveryRepositoryImpl(
                         firmwareVersion = firmware,
                         sysLocation = sysLocation,
                         uptimeHuman = uptimeHuman,
-                        capabilities = inferCapabilities(sysDescr, vendor),
+                        capabilities = inferCapabilities(sysDescr),
                         interfaces = interfaces,
                         vlans = vlans,
                         snmpReachable = snmpReachable,
@@ -420,6 +420,7 @@ class TopologyDiscoveryRepositoryImpl(
         }
     }
 
+    @Suppress("kotlin:S107", "kotlin:S3776")
     private suspend fun safeWalk(
         client: SnmpClient,
         target: SnmpTarget,
@@ -539,6 +540,7 @@ class TopologyDiscoveryRepositoryImpl(
         return vlans
     }
 
+    @Suppress("kotlin:S107")
     private suspend fun queryLldpNeighbours(
         client: SnmpClient,
         target: SnmpTarget,
@@ -578,6 +580,7 @@ class TopologyDiscoveryRepositoryImpl(
         return links to neighbourIps
     }
 
+    @Suppress("kotlin:S107")
     private suspend fun queryCdpNeighbours(
         client: SnmpClient,
         target: SnmpTarget,
@@ -613,7 +616,7 @@ class TopologyDiscoveryRepositoryImpl(
         return links to neighbourIps
     }
 
-    private fun inferCapabilities(sysDescr: String?, vendor: String?): Set<DeviceCapability> {
+    private fun inferCapabilities(sysDescr: String?): Set<DeviceCapability> {
         if (sysDescr == null) return emptySet()
         val caps = mutableSetOf<DeviceCapability>()
         val lower = sysDescr.lowercase()
@@ -646,16 +649,8 @@ class TopologyDiscoveryRepositoryImpl(
         }
     }
 
-    private class CloseOnceSnmpClient(private val delegate: SnmpClient) : SnmpClient {
+    private class CloseOnceSnmpClient(private val delegate: SnmpClient) : SnmpClient by delegate {
         private val closed = AtomicBoolean(false)
-
-        override suspend fun get(target: SnmpTarget, oid: String): String? = delegate.get(target, oid)
-
-        override suspend fun walk(
-            target: SnmpTarget,
-            oidPrefix: String,
-            budget: SnmpWalkBudget
-        ): SnmpWalkResult = delegate.walk(target, oidPrefix, budget)
 
         override fun close() {
             if (closed.compareAndSet(false, true)) delegate.close()

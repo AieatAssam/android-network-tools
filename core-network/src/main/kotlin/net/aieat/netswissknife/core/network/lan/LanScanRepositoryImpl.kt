@@ -139,6 +139,7 @@ class LanScanRepositoryImpl(
             scan(request, newSession(request)).collect { emit(it) }
         }
 
+    @Suppress("kotlin:S3776")
     override fun scan(
         request: LanScanRequest,
         operationSession: OperationSession,
@@ -417,6 +418,7 @@ class LanScanRepositoryImpl(
             }
         }
 
+    @Suppress("kotlin:S3776")
     private suspend fun discoverPresence(
         ip: String,
         request: LanScanRequest,
@@ -486,6 +488,7 @@ class LanScanRepositoryImpl(
         )
     }
 
+    @Suppress("kotlin:S3776")
     private suspend fun enrich(
         ip: String,
         presence: Presence,

@@ -50,7 +50,7 @@ interface TransferEngine {
         streams: Int,
         durationMs: Long,
         operationSession: OperationSession,
-    ): Flow<ChunkEvent> = boundedLegacyTransfer(url, streams, durationMs, operationSession) {
+    ): Flow<ChunkEvent> = boundedLegacyTransfer(streams, operationSession) {
         download(url, it, durationMs)
     }
 
@@ -60,15 +60,13 @@ interface TransferEngine {
         streams: Int,
         durationMs: Long,
         operationSession: OperationSession,
-    ): Flow<ChunkEvent> = boundedLegacyTransfer(url, streams, durationMs, operationSession) {
+    ): Flow<ChunkEvent> = boundedLegacyTransfer(streams, operationSession) {
         upload(url, it, durationMs)
     }
 }
 
 private fun boundedLegacyTransfer(
-    url: String,
     streams: Int,
-    durationMs: Long,
     operationSession: OperationSession,
     transfer: (effectiveStreams: Int) -> Flow<ChunkEvent>,
 ): Flow<ChunkEvent> = flow {

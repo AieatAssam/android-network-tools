@@ -12,6 +12,8 @@ import java.net.URL
 internal class LegacyHttpEngine(
     private val connectionFactory: LegacyConnectionFactory,
 ) : HttpEngine {
+    // URL(String) accepts inputs URI rejects; parsing stays lenient on purpose.
+    @Suppress("kotlin:S1874")
     override fun newCall(request: HttpEngineRequest): HttpEngineCall =
         LegacyHttpCall(connectionFactory.open(URL(request.url)), request)
 }

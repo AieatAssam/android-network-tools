@@ -10,6 +10,8 @@ object TopologyMibParser {
     private const val LLDP_MAN_ADDR_PREFIX = "1.0.8802.1.1.2.1.4.2.1.4."
     private const val CDP_CACHE_PREFIX = "1.3.6.1.4.1.9.9.23.1.2.1.1."
 
+    // The grouped maps are filled above and only read here.
+    @Suppress("kotlin:S6524")
     fun parseLldpRemTable(walk: Map<String, String>): List<LldpRemEntry> {
         val grouped = linkedMapOf<String, MutableMap<Int, String>>()
         val indexes = mutableMapOf<String, Pair<String, String>>()
@@ -84,6 +86,8 @@ object TopologyMibParser {
         return LldpManagementAddresses(ipv4 = ipv4, ipv6 = ipv6)
     }
 
+    // The grouped maps are filled above and only read here.
+    @Suppress("kotlin:S6524")
     fun parseCdpCache(walk: Map<String, String>): List<CdpEntry> {
         val grouped = linkedMapOf<String, MutableMap<Int, String>>()
 

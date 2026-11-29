@@ -33,6 +33,8 @@ interface PingRepository {
      * @param timeoutMs  Per-probe timeout in milliseconds
      */
     @Deprecated("Use ping(PingRequest)")
+    // Kept for one release for callers compiled against the original API.
+    @Suppress("kotlin:S1133")
     fun ping(
         host: String,
         count: Int,
@@ -47,6 +49,8 @@ interface PingRepository {
      * @param timeoutMs  Per-probe timeout in milliseconds
      */
     @Deprecated("Use continuousPing(PingRequest)")
+    // Kept for one release for callers compiled against the original API.
+    @Suppress("kotlin:S1133")
     fun continuousPing(
         host: String,
         timeoutMs: Int

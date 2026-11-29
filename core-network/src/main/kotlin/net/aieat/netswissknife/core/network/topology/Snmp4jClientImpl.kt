@@ -51,6 +51,8 @@ import java.net.InetAddress
 import java.net.InetSocketAddress
 import java.util.concurrent.ConcurrentHashMap
 
+private const val SNMP_CLIENT_CLOSED_MESSAGE = "SNMP client is closed"
+
 fun interface TopologyHostnameResolver {
     fun resolve(hostname: String): InetAddress
 }
@@ -138,7 +140,7 @@ class Snmp4jClientImpl(
     }
 
     private fun initializeBlocking(preResolvedSeed: InetAddress? = null) {
-        check(!closed) { "SNMP client is closed" }
+        check(!closed) { SNMP_CLIENT_CLOSED_MESSAGE }
         val seedAddress = seedAddressForBlockingInitialization(preResolvedSeed)
         resolvedSeedAddress = seedAddress
         val transportParams = seedAddress?.let { sessionParams.copy(targetIp = it.hostAddress) } ?: sessionParams
@@ -146,7 +148,7 @@ class Snmp4jClientImpl(
         synchronized(initializationLock) {
             if (closed || initializationAborted) {
                 runCatching { createdTransport.close() }
-                throw CancellationException("SNMP client is closed")
+                throw CancellationException(SNMP_CLIENT_CLOSED_MESSAGE)
             }
             transport = createdTransport
         }
@@ -165,7 +167,7 @@ class Snmp4jClientImpl(
             if (!canInstall) {
                 runCatching { createdUsm?.removeAllUsers() }
                 runCatching { createdSnmp.close() }
-                throw CancellationException("SNMP client is closed")
+                throw CancellationException(SNMP_CLIENT_CLOSED_MESSAGE)
             }
             // The repository registers this client before deferred initialization starts, so
             // cancellation can close the mapping while listen/setup is blocked.
@@ -256,7 +258,7 @@ class Snmp4jClientImpl(
         initializationMutex.withLock {
             initializationFailure?.let { throw it }
             if (initialized) return
-            if (closed) throw CancellationException("SNMP client is closed")
+            if (closed) throw CancellationException(SNMP_CLIENT_CLOSED_MESSAGE)
             check(!initializationStarted) { "SNMP client initialization is already in progress" }
             initializationStarted = true
             try {
@@ -287,6 +289,7 @@ class Snmp4jClientImpl(
     }
 
     @OptIn(InternalCoroutinesApi::class)
+    @Suppress("kotlin:S3776")
     override suspend fun get(
         target: SnmpTarget,
         oid: String,
@@ -295,7 +298,7 @@ class Snmp4jClientImpl(
         val activeSnmp = checkNotNull(snmp)
         val (snmpTarget, pdu) =
             withContext(Dispatchers.IO) {
-                check(!closed) { "SNMP client is closed" }
+                check(!closed) { SNMP_CLIENT_CLOSED_MESSAGE }
                 val pdu =
                     (if (sessionParams.snmpVersion == SnmpVersion.V3) ScopedPDU() else PDU()).apply {
                         type = PDU.GET
@@ -380,6 +383,7 @@ class Snmp4jClientImpl(
     }
 
     @OptIn(InternalCoroutinesApi::class)
+    @Suppress("kotlin:S3776")
     override suspend fun walk(
         target: SnmpTarget,
         oidPrefix: String,
@@ -389,7 +393,7 @@ class Snmp4jClientImpl(
         val activeSnmp = checkNotNull(snmp)
         val (snmpTarget, treeUtils, treeSession) =
             withContext(Dispatchers.IO) {
-                check(!closed) { "SNMP client is closed" }
+                check(!closed) { SNMP_CLIENT_CLOSED_MESSAGE }
                 val treeSession = CancellableSnmpSession(activeSnmp)
                 val treeUtils = TreeUtils(treeSession, DefaultPDUFactory())
                 treeUtils.maxRepetitions = budget.maxRepetitions

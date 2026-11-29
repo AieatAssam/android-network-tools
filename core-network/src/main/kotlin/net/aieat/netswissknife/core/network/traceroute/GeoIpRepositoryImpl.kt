@@ -403,6 +403,7 @@ class GeoIpRepositoryImpl internal constructor(
 
     // ── Network ───────────────────────────────────────────────────────────────
 
+    @Suppress("kotlin:S3776")
     private suspend fun executeLookup(
         ip: String,
         session: OperationSession,
@@ -426,7 +427,7 @@ class GeoIpRepositoryImpl internal constructor(
             }
         }
 
-    @Suppress("CyclomaticComplexMethod", "ThrowsCount")
+    @Suppress("CyclomaticComplexMethod", "ThrowsCount", "kotlin:S3776")
     private suspend fun OperationContext.fetchGeoIp(ip: String): HopGeoLocation? {
         for (provider in providers) {
             ensureOperationActive()

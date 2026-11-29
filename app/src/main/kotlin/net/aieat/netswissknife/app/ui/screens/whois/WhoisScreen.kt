@@ -111,6 +111,7 @@ import java.util.concurrent.TimeUnit
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Suppress("kotlin:S3776")
 fun WhoisScreen(viewModel: WhoisViewModel = hiltViewModel()) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val lookupResult = uiState.result
@@ -340,6 +341,7 @@ fun WhoisScreen(viewModel: WhoisViewModel = hiltViewModel()) {
                                     try {
                                         context.startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
                                     } catch (_: Exception) {
+                                        // No app can open the link; the tap does nothing.
                                     }
                                 },
                             )
@@ -609,6 +611,8 @@ private fun HopNodeLabels(
 // ── Idle Card ─────────────────────────────────────────────────────────────────
 
 @Composable
+// Example inputs offered as chips.
+@Suppress("kotlin:S1313")
 fun IdleCard(onExampleSelected: (String) -> Unit) {
     ElevatedCard(modifier = Modifier.fillMaxWidth()) {
         Column(

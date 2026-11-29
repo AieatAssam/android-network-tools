@@ -13,50 +13,50 @@
     <ID>ComplexCondition:TracerouteViewModel.kt:TracerouteViewModel$traceSession != null || traceJob?.isActive == true || _uiState.value is TracerouteUiState.Running || _uiState.value is TracerouteUiState.Canceling</ID>
     <ID>CyclomaticComplexMethod:DnsScreen.kt:@Composable private fun DnsInputCard</ID>
     <ID>CyclomaticComplexMethod:DnsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DnsScreen</ID>
-    <ID>CyclomaticComplexMethod:DnsViewModel.kt:DnsViewModel$fun performLookup</ID>
-    <ID>CyclomaticComplexMethod:ErrorTextMapper.kt:ErrorTextMapper$private fun ErrorCode.stringResourceId: Int</ID>
+    <ID>CyclomaticComplexMethod:DnsViewModel.kt:DnsViewModel$@Suppress("kotlin:S3776") fun performLookup</ID>
+    <ID>CyclomaticComplexMethod:ErrorTextMapper.kt:ErrorTextMapper$@Suppress("kotlin:S1479") private fun ErrorCode.stringResourceId: Int</ID>
     <ID>CyclomaticComplexMethod:HttpProbeScreen.kt:@Composable fun HttpProbeScreen</ID>
     <ID>CyclomaticComplexMethod:HttpProbeScreen.kt:@Composable private fun securityDescription: String</ID>
-    <ID>CyclomaticComplexMethod:HttpProbeViewModel.kt:HttpProbeViewModel$fun send</ID>
+    <ID>CyclomaticComplexMethod:HttpProbeViewModel.kt:HttpProbeViewModel$@Suppress("kotlin:S3776") fun send</ID>
     <ID>CyclomaticComplexMethod:IcmpEnginTracerouteRepositoryImplTest.kt:IcmpEnginTracerouteRepositoryImplTest$@Test fun `hostname resolution shares reverse dns production pool capacity and recovers after queued cancellation`</ID>
     <ID>CyclomaticComplexMethod:IcmpenguinPingEngine.kt:private fun ProbeResult.toMirror: IcmpProbe</ID>
-    <ID>CyclomaticComplexMethod:LanScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun LanScreen</ID>
+    <ID>CyclomaticComplexMethod:LanScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun LanScreen</ID>
     <ID>CyclomaticComplexMethod:LanScanScreen.kt:private fun portServiceName: String</ID>
-    <ID>CyclomaticComplexMethod:LanScanViewModel.kt:LanScanViewModel$fun startScan</ID>
+    <ID>CyclomaticComplexMethod:LanScanViewModel.kt:LanScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
     <ID>CyclomaticComplexMethod:LiteralDestinationClassifier.kt:LiteralDestinationClassifier$fun classify: OperationTargetClass</ID>
     <ID>CyclomaticComplexMethod:MdnsDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MdnsDiscoveryScreen</ID>
-    <ID>CyclomaticComplexMethod:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$fun startScan</ID>
-    <ID>CyclomaticComplexMethod:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$private suspend fun OperationContext.runDiscovery: MdnsDiscoveryOutcome</ID>
+    <ID>CyclomaticComplexMethod:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>CyclomaticComplexMethod:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun OperationContext.runDiscovery: MdnsDiscoveryOutcome</ID>
     <ID>CyclomaticComplexMethod:NetworkStatusBanner.kt:@Composable fun NetworkStatusBanner</ID>
     <ID>CyclomaticComplexMethod:PingCsvSerializerTest.kt:PingCsvSerializerTest$private fun parseCsv: List&lt;List&lt;String&gt;&gt;</ID>
     <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable fun PingScreen</ID>
     <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable private fun PacketRow</ID>
     <ID>CyclomaticComplexMethod:PingScreen.kt:@Composable private fun RttChartCard</ID>
-    <ID>CyclomaticComplexMethod:PingViewModel.kt:PingViewModel$private fun startContinuousPing</ID>
-    <ID>CyclomaticComplexMethod:PingViewModel.kt:PingViewModel$private fun startNormalPing</ID>
-    <ID>CyclomaticComplexMethod:PortScanViewModel.kt:PortScanViewModel$fun startScan</ID>
+    <ID>CyclomaticComplexMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startContinuousPing</ID>
+    <ID>CyclomaticComplexMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startNormalPing</ID>
+    <ID>CyclomaticComplexMethod:PortScanViewModel.kt:PortScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
     <ID>CyclomaticComplexMethod:PortsScreen.kt:@Composable private fun PortResultRow</ID>
-    <ID>CyclomaticComplexMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun PortsScreen</ID>
-    <ID>CyclomaticComplexMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable private fun PortScanInputCard</ID>
+    <ID>CyclomaticComplexMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") fun PortsScreen</ID>
+    <ID>CyclomaticComplexMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") private fun PortScanInputCard</ID>
     <ID>CyclomaticComplexMethod:SpeedTestScreen.kt:@Composable fun SpeedTestScreen</ID>
-    <ID>CyclomaticComplexMethod:SpeedTestViewModel.kt:SpeedTestViewModel$fun startTest</ID>
+    <ID>CyclomaticComplexMethod:SpeedTestViewModel.kt:SpeedTestViewModel$@Suppress("kotlin:S3776") fun startTest</ID>
     <ID>CyclomaticComplexMethod:TlsInspectorScreen.kt:@Composable fun TlsInspectorScreen</ID>
     <ID>CyclomaticComplexMethod:TlsInspectorViewModel.kt:TlsInspectorViewModel$fun inspect</ID>
     <ID>CyclomaticComplexMethod:ToolIntentCodec.kt:ToolIntentCodec$private fun decodePayload: ToolIntent?</ID>
     <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@Composable private fun TopologyCanvas</ID>
     <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NodeDetailSheet</ID>
-    <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun TopologyScreenContent</ID>
-    <ID>CyclomaticComplexMethod:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$fun startDiscovery</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") private fun TopologyScreenContent</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$@Suppress("kotlin:S3776") fun startDiscovery</ID>
     <ID>CyclomaticComplexMethod:TouchTargetAuditTest.kt:TouchTargetAuditTest$private fun namedArgumentValue: String?</ID>
     <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable fun TracerouteScreen</ID>
-    <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable private fun HopCard</ID>
+    <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable @Suppress("kotlin:S3776") private fun HopCard</ID>
     <ID>CyclomaticComplexMethod:TracerouteScreen.kt:@Composable private fun TraceJourneyStats</ID>
-    <ID>CyclomaticComplexMethod:TracerouteViewModel.kt:TracerouteViewModel$fun startTrace</ID>
+    <ID>CyclomaticComplexMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776") fun startTrace</ID>
     <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun DomainResultCard</ID>
-    <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun WhoisScreen</ID>
+    <ID>CyclomaticComplexMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun WhoisScreen</ID>
     <ID>CyclomaticComplexMethod:WifiScanScreen.kt:@Composable private fun WifiSpectrumCard</ID>
     <ID>CyclomaticComplexMethod:WifiScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun WifiScanScreen</ID>
-    <ID>CyclomaticComplexMethod:WifiScanViewModel.kt:WifiScanViewModel$fun startScan</ID>
+    <ID>CyclomaticComplexMethod:WifiScanViewModel.kt:WifiScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
     <ID>FunctionNaming:AdaptiveContentBounds.kt:@Composable fun AdaptiveContentBounds</ID>
     <ID>FunctionNaming:AppNavigation.kt:@Composable fun AppNavHost</ID>
     <ID>FunctionNaming:AppNavigation.kt:@Composable internal fun AppNavHostWithContentOverrides</ID>
@@ -334,24 +334,24 @@
     <ID>LongMethod:DnsScreen.kt:@Composable private fun RecordValueDisplay</ID>
     <ID>LongMethod:DnsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun DnsScreen</ID>
     <ID>LongMethod:DnsScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun DnsServerSelector</ID>
-    <ID>LongMethod:DnsViewModel.kt:DnsViewModel$fun performLookup</ID>
-    <ID>LongMethod:ErrorTextMapper.kt:ErrorTextMapper$private fun ErrorCode.stringResourceId: Int</ID>
+    <ID>LongMethod:DnsViewModel.kt:DnsViewModel$@Suppress("kotlin:S3776") fun performLookup</ID>
+    <ID>LongMethod:ErrorTextMapper.kt:ErrorTextMapper$@Suppress("kotlin:S1479") private fun ErrorCode.stringResourceId: Int</ID>
     <ID>LongMethod:HttpProbeScreen.kt:@Composable fun HttpProbeScreen</ID>
     <ID>LongMethod:HttpProbeScreen.kt:@Composable private fun BodyTabContent</ID>
     <ID>LongMethod:HttpProbeScreen.kt:@Composable private fun HttpProbeSuccessContent</ID>
     <ID>LongMethod:HttpProbeScreen.kt:@Composable private fun StatusBannerCard</ID>
     <ID>LongMethod:HttpProbeScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun HttpProbeInputCard</ID>
-    <ID>LongMethod:HttpProbeViewModel.kt:HttpProbeViewModel$fun send</ID>
+    <ID>LongMethod:HttpProbeViewModel.kt:HttpProbeViewModel$@Suppress("kotlin:S3776") fun send</ID>
     <ID>LongMethod:IcmpEnginTracerouteRepositoryImplTest.kt:IcmpEnginTracerouteRepositoryImplTest$@Test fun `hostname resolution shares reverse dns production pool capacity and recovers after queued cancellation`</ID>
     <ID>LongMethod:LanScanScreen.kt:@Composable @OptIn(ExperimentalLayoutApi::class) private fun HostDetailPanel</ID>
     <ID>LongMethod:LanScanScreen.kt:@Composable private fun LanInputCard</ID>
-    <ID>LongMethod:LanScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun LanScreen</ID>
-    <ID>LongMethod:LanScanViewModel.kt:LanScanViewModel$fun startScan</ID>
+    <ID>LongMethod:LanScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun LanScreen</ID>
+    <ID>LongMethod:LanScanViewModel.kt:LanScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
     <ID>LongMethod:MdnsDiscoveryScreen.kt:@Composable private fun HeroCard</ID>
     <ID>LongMethod:MdnsDiscoveryScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun ServiceItem</ID>
     <ID>LongMethod:MdnsDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MdnsDiscoveryScreen</ID>
-    <ID>LongMethod:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$fun startScan</ID>
-    <ID>LongMethod:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$private suspend fun OperationContext.runDiscovery: MdnsDiscoveryOutcome</ID>
+    <ID>LongMethod:MdnsDiscoveryViewModel.kt:MdnsDiscoveryViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
+    <ID>LongMethod:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun OperationContext.runDiscovery: MdnsDiscoveryOutcome</ID>
     <ID>LongMethod:MdnsRepositoryImplIoTest.kt:MdnsRepositoryImplIoTest$@Test fun `deadline during a backpressured service batch counts only sent services`</ID>
     <ID>LongMethod:MoreToolsSheet.kt:@Composable private fun ToolSheetRow</ID>
     <ID>LongMethod:MoreToolsSheet.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun MoreToolsSheet</ID>
@@ -364,20 +364,20 @@
     <ID>LongMethod:PingScreen.kt:@Composable private fun PingRunningPanel</ID>
     <ID>LongMethod:PingScreen.kt:@Composable private fun RttChartCard</ID>
     <ID>LongMethod:PingScreen.kt:@Composable private fun StatsCard</ID>
-    <ID>LongMethod:PingViewModel.kt:PingViewModel$private fun startContinuousPing</ID>
-    <ID>LongMethod:PingViewModel.kt:PingViewModel$private fun startNormalPing</ID>
-    <ID>LongMethod:PortScanViewModel.kt:PortScanViewModel$fun startScan</ID>
+    <ID>LongMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startContinuousPing</ID>
+    <ID>LongMethod:PingViewModel.kt:PingViewModel$@Suppress("kotlin:S3776") private fun startNormalPing</ID>
+    <ID>LongMethod:PortScanViewModel.kt:PortScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
     <ID>LongMethod:PortScanViewModelTest.kt:PortScanViewModelTest.StartScanStateTransitions$@Test fun `repository deadline after a completed probe finishes with the collected partial summary`</ID>
     <ID>LongMethod:PortsScreen.kt:@Composable private fun PortResultRow</ID>
     <ID>LongMethod:PortsScreen.kt:@Composable private fun PortScanProgressCard</ID>
     <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable private fun PortScanSummaryCard</ID>
-    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable fun PortsScreen</ID>
-    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable private fun PortScanInputCard</ID>
+    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") fun PortsScreen</ID>
+    <ID>LongMethod:PortsScreen.kt:@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class) @Composable @Suppress("kotlin:S3776") private fun PortScanInputCard</ID>
     <ID>LongMethod:RecentHostsRow.kt:@Composable fun RecentHostsRow</ID>
     <ID>LongMethod:SettingsScreen.kt:@Composable fun SettingsScreen</ID>
     <ID>LongMethod:SpeedTestScreen.kt:@Composable fun SpeedTestScreen</ID>
     <ID>LongMethod:SpeedTestScreen.kt:@Composable private fun SpeedTestIdleContent</ID>
-    <ID>LongMethod:SpeedTestViewModel.kt:SpeedTestViewModel$fun startTest</ID>
+    <ID>LongMethod:SpeedTestViewModel.kt:SpeedTestViewModel$@Suppress("kotlin:S3776") fun startTest</ID>
     <ID>LongMethod:SubnetCalculatorScreen.kt:@Composable fun SubnetCalculatorScreen</ID>
     <ID>LongMethod:SubnetCalculatorScreen.kt:@Composable private fun SubnetOverviewCard</ID>
     <ID>LongMethod:SubnetCalculatorScreen.kt:@Composable private fun SubnetPropertiesCard</ID>
@@ -386,26 +386,26 @@
     <ID>LongMethod:TlsInspectorScreen.kt:@Composable private fun CertificateDetails</ID>
     <ID>LongMethod:TlsInspectorScreen.kt:@Composable private fun ConnectionCard</ID>
     <ID>LongMethod:TlsInspectorScreen.kt:@Composable private fun TlsInputSection</ID>
-    <ID>LongMethod:TlsInspectorViewModel.kt:TlsInspectorViewModel$fun inspect</ID>
+    <ID>LongMethod:TlsInspectorViewModel.kt:TlsInspectorViewModel$@Suppress("kotlin:S3776") fun inspect</ID>
     <ID>LongMethod:TlsInspectorViewModelTest.kt:TlsInspectorViewModelTest$@Test fun `invalid typed handoff stays editable and valid host port replacement restores`</ID>
     <ID>LongMethod:ToolHeroHeader.kt:@Composable fun ToolHeroHeader</ID>
     <ID>LongMethod:TopologyDiscoveryScreen.kt:@Composable private fun TopologyCanvas</ID>
     <ID>LongMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun NodeDetailSheet</ID>
-    <ID>LongMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun TopologyScreenContent</ID>
-    <ID>LongMethod:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$fun startDiscovery</ID>
+    <ID>LongMethod:TopologyDiscoveryScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") private fun TopologyScreenContent</ID>
+    <ID>LongMethod:TopologyDiscoveryViewModel.kt:TopologyDiscoveryViewModel$@Suppress("kotlin:S3776") fun startDiscovery</ID>
     <ID>LongMethod:TracerouteAggregateConcurrencyTest.kt:TracerouteAggregateConcurrencyTest$@OptIn(ExperimentalCoroutinesApi::class) @Test fun `native probes and enrichment share the caller concurrency budget through cancellation`</ID>
     <ID>LongMethod:TracerouteScreen.kt:@Composable fun TracerouteScreen</ID>
-    <ID>LongMethod:TracerouteScreen.kt:@Composable private fun HopCard</ID>
+    <ID>LongMethod:TracerouteScreen.kt:@Composable @Suppress("kotlin:S3776") private fun HopCard</ID>
     <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TraceJourneyStats</ID>
     <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TracerouteFinishedPanel</ID>
     <ID>LongMethod:TracerouteScreen.kt:@Composable private fun TracerouteInputCard</ID>
-    <ID>LongMethod:TracerouteViewModel.kt:TracerouteViewModel$fun startTrace</ID>
+    <ID>LongMethod:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776") fun startTrace</ID>
     <ID>LongMethod:WakeOnLanScreen.kt:@Composable fun WakeOnLanScreen</ID>
     <ID>LongMethod:WakeOnLanScreen.kt:@Composable private fun WolInputCard</ID>
     <ID>LongMethod:WakeOnLanScreen.kt:@Composable private fun WolSuccessCard</ID>
     <ID>LongMethod:WhoisScreen.kt:@OptIn(ExperimentalLayoutApi::class) @Composable fun DomainResultCard</ID>
-    <ID>LongMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun WhoisScreen</ID>
-    <ID>LongMethod:WhoisViewModel.kt:WhoisViewModel$private fun startLookup</ID>
+    <ID>LongMethod:WhoisScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable @Suppress("kotlin:S3776") fun WhoisScreen</ID>
+    <ID>LongMethod:WhoisViewModel.kt:WhoisViewModel$@Suppress("kotlin:S3776") private fun startLookup</ID>
     <ID>LongMethod:WifiScanScreen.kt:@Composable private fun SignalArcGauge</ID>
     <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiHeader</ID>
     <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiNetworkCard</ID>
@@ -413,7 +413,7 @@
     <ID>LongMethod:WifiScanScreen.kt:@Composable private fun WifiSuccessScreen</ID>
     <ID>LongMethod:WifiScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun WifiScanScreen</ID>
     <ID>LongMethod:WifiScanScreen.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable private fun WifiApDetailSheet</ID>
-    <ID>LongMethod:WifiScanViewModel.kt:WifiScanViewModel$fun startScan</ID>
+    <ID>LongMethod:WifiScanViewModel.kt:WifiScanViewModel$@Suppress("kotlin:S3776") fun startScan</ID>
     <ID>LoopWithTooManyJumpStatements:MdnsRepositoryImpl.kt:MdnsRepositoryImpl$while</ID>
     <ID>LoopWithTooManyJumpStatements:TopologyDiscoveryScreen.kt:for</ID>
     <ID>MagicNumber:AppNavigation.kt:4</ID>
@@ -673,7 +673,7 @@
     <ID>MaxLineLength:CrashActivity.kt:CrashActivity$onShare = { shareReport(buildFullReport(exceptionClass, exceptionMessage, threadName, timestamp, stackTrace)) }</ID>
     <ID>MaxLineLength:CrashActivity.kt:CrashDetailRow(label = stringResource(R.string.crash_label_exception), value = exceptionClass.substringAfterLast('.'))</ID>
     <ID>MaxLineLength:CrashActivity.kt:CrashDetailRow(label = stringResource(R.string.crash_label_message), value = exceptionMessage)</ID>
-    <ID>MaxLineLength:CrashReportBuilder.kt:CrashReportBuilder$"(?i)(?&lt;![A-Za-z0-9_])[\\\"']?(authorization|proxy-authorization|cookie|set-cookie|password|passwd|pwd|token|access[_-]?token|refresh[_-]?token|api[_-]?key|secret)[\\\"']?\\s*[:=]\\s*(?:\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;}]+)"</ID>
+    <ID>MaxLineLength:CrashReportBuilder.kt:CrashReportBuilder$"(?i)(?&lt;![A-Z0-9_])[\\\"']?(authorization|proxy-authorization|cookie|set-cookie|password|passwd|pwd|token|access[_-]?token|refresh[_-]?token|api[_-]?key|secret)[\\\"']?\\s*[:=]\\s*(?:\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;}]+)"</ID>
     <ID>MaxLineLength:CrashReportBuilder.kt:CrashReportBuilder$"(?im)\\b(authorization|proxy-authorization|cookie|set-cookie)[ \\t]*[:=](?:[ \\t]*[^ \\t\\r\\n][^\\r\\n]*(?:\\r?\\n[ \\t]+[^\\r\\n]*)*|[ \\t]*\\r?\\n[^\\r\\n]*(?:\\r?\\n[ \\t]+[^\\r\\n]*)*)?"</ID>
     <ID>MaxLineLength:DebugLogScreen.kt:onClick = { scope.launch { clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("", logContent))) } }</ID>
     <ID>MaxLineLength:DnsScreen.kt:DnsRecordType.A -&gt; MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.onPrimaryContainer</ID>
@@ -766,8 +766,8 @@
     <ID>MaxLineLength:SpeedTestScreen.kt:appendLine("Upload: avg %.1f Mbps / peak %.1f Mbps / %s".format(result.upload.avgMbps, result.upload.peakMbps, formatBytes(result.upload.bytesTransferred)))</ID>
     <ID>MaxLineLength:SpeedTestScreen.kt:leadingIcon = if (value == selected) ({ Icon(Icons.Default.Speed, contentDescription = null) }) else null</ID>
     <ID>MaxLineLength:SpeedTestScreen.kt:result.serverInfo?.let { appendLine("Server: ${it.colo ?: "Cloudflare"} · ${it.asn ?: "ASN unavailable"}${it.country?.let { country -&gt; " · $country" } ?: ""}") }</ID>
-    <ID>MaxLineLength:SpeedTestScreen.kt:stringResource(R.string.speedtest_avg_speed) to "%.1f %s".format(result.avgMbps, stringResource(R.string.speedtest_mbps_suffix))</ID>
-    <ID>MaxLineLength:SpeedTestScreen.kt:stringResource(R.string.speedtest_peak_speed) to "%.1f %s".format(result.peakMbps, stringResource(R.string.speedtest_mbps_suffix))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:stringResource(R.string.speedtest_avg_speed) to ONE_DECIMAL_WITH_UNIT.format(result.avgMbps, stringResource(R.string.speedtest_mbps_suffix))</ID>
+    <ID>MaxLineLength:SpeedTestScreen.kt:stringResource(R.string.speedtest_peak_speed) to ONE_DECIMAL_WITH_UNIT.format(result.peakMbps, stringResource(R.string.speedtest_mbps_suffix))</ID>
     <ID>MaxLineLength:SpeedTestScreen.kt:text = stringResource(R.string.speedtest_server_info, info.colo ?: stringResource(R.string.speedtest_server_global_edge), asn)</ID>
     <ID>MaxLineLength:SpeedTestScreen.kt:text = stringResource(if (state.phase == SpeedTestPhase.DOWNLOAD) R.string.speedtest_loaded_latency_download else R.string.speedtest_loaded_latency_upload)</ID>
     <ID>MaxLineLength:SpeedTestViewModelTest.kt:SpeedTestViewModelTest.StartTest$SpeedTestEvent.LoadedLatencyFinished(SpeedTestPhase.DOWNLOAD, LatencyStats.compute(listOf(LatencySample(1, 24))))</ID>
@@ -821,7 +821,7 @@
     <ID>ReturnCount:OperationAvailability.kt:OperationAvailability.Companion$fun classify: OperationAvailability</ID>
     <ID>ReturnCount:PingScreen.kt:@Composable private fun RttChartCard</ID>
     <ID>ReturnCount:SystemDnsAddressProvider.kt:SystemDnsAddressProvider$fun getInfo: SystemDnsInfo</ID>
-    <ID>ReturnCount:TlsInspectorViewModel.kt:TlsInspectorViewModel$fun inspect</ID>
+    <ID>ReturnCount:TlsInspectorViewModel.kt:TlsInspectorViewModel$@Suppress("kotlin:S3776") fun inspect</ID>
     <ID>ReturnCount:ToolIntent.kt:ToolHost.Companion$private fun isValid: Boolean</ID>
     <ID>ReturnCount:ToolIntent.kt:ToolSubnet.Companion$fun parse: ToolSubnet?</ID>
     <ID>ReturnCount:ToolIntent.kt:ToolSubnet.Companion$private fun isValidSubnet: Boolean</ID>
@@ -830,7 +830,7 @@
     <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$private fun decodePayload: ToolIntent?</ID>
     <ID>ReturnCount:ToolIntentCodec.kt:ToolIntentCodec$private fun percentDecode: String?</ID>
     <ID>ReturnCount:TracerouteHostResolver.kt:BoundedTracerouteHostResolver$@OptIn(InternalCoroutinesApi::class) override suspend fun resolve: String</ID>
-    <ID>ReturnCount:TracerouteViewModel.kt:TracerouteViewModel$fun startTrace</ID>
+    <ID>ReturnCount:TracerouteViewModel.kt:TracerouteViewModel$@Suppress("kotlin:S3776") fun startTrace</ID>
     <ID>ReturnCount:WhoisViewModel.kt:WhoisViewModel$fun lookup</ID>
     <ID>ReturnCount:WifiScanRepositoryImpl.kt:WifiScanRepositoryImpl$@SuppressLint("MissingPermission") private fun buildConnectionInfo: WifiConnectionInfo?</ID>
     <ID>ReturnCount:WifiScanRepositoryImpl.kt:WifiScanRepositoryImpl$@SuppressLint("MissingPermission") private fun getActiveWifiConnection: ActiveWifiConnection?</ID>

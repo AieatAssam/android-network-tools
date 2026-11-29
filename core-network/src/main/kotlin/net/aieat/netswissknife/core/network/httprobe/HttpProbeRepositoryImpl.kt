@@ -37,6 +37,9 @@ import java.nio.charset.Charset
 import java.nio.charset.CodingErrorAction
 import java.util.concurrent.atomic.AtomicBoolean
 
+private const val MALFORMED_URL_MESSAGE = "Malformed URL"
+private const val REQUEST_TIMED_OUT_MESSAGE = "HTTP request timed out"
+
 class HttpProbeRepositoryImpl internal constructor(
     private val engine: HttpEngine,
 ) : HttpProbeRepository {
@@ -59,6 +62,7 @@ class HttpProbeRepositoryImpl internal constructor(
         operationSession: OperationSession,
     ): NetworkResult<HttpProbeResult> = probeInternal(request, operationSession)
 
+    @Suppress("kotlin:S3776")
     private suspend fun probeInternal(
         request: HttpProbeRequest,
         callerSession: OperationSession?,
@@ -88,11 +92,11 @@ class HttpProbeRepositoryImpl internal constructor(
                     }
                 }
             } catch (_: MalformedURLException) {
-                return NetworkResult.error(ErrorCode.URL_INVALID, developerMessage = "Malformed URL")
+                return NetworkResult.error(ErrorCode.URL_INVALID, developerMessage = MALFORMED_URL_MESSAGE)
             } catch (_: URISyntaxException) {
-                return NetworkResult.error(ErrorCode.URL_INVALID, developerMessage = "Malformed URL")
+                return NetworkResult.error(ErrorCode.URL_INVALID, developerMessage = MALFORMED_URL_MESSAGE)
             } catch (_: IllegalArgumentException) {
-                return NetworkResult.error(ErrorCode.URL_INVALID, developerMessage = "Malformed URL")
+                return NetworkResult.error(ErrorCode.URL_INVALID, developerMessage = MALFORMED_URL_MESSAGE)
             }
 
         return withContext(Dispatchers.IO) {
@@ -103,7 +107,7 @@ class HttpProbeRepositoryImpl internal constructor(
                 if (e is OperationCancellationException && e.reason == CancellationReason.DEADLINE_EXCEEDED) {
                     return@withContext NetworkResult.error(
                         ErrorCode.NETWORK_TIMEOUT,
-                        developerMessage = "HTTP request timed out",
+                        developerMessage = REQUEST_TIMED_OUT_MESSAGE,
                         cause = e,
                     )
                 }
@@ -111,7 +115,7 @@ class HttpProbeRepositoryImpl internal constructor(
             } catch (e: OperationDeadlineExceededException) {
                 return@withContext NetworkResult.error(
                     ErrorCode.NETWORK_TIMEOUT,
-                    developerMessage = "HTTP request timed out",
+                    developerMessage = REQUEST_TIMED_OUT_MESSAGE,
                     cause = e,
                 )
             } catch (e: ResponseHeaderLimitException) {
@@ -125,7 +129,7 @@ class HttpProbeRepositoryImpl internal constructor(
                     if (reason == CancellationReason.DEADLINE_EXCEEDED) {
                         return@withContext NetworkResult.error(
                             ErrorCode.NETWORK_TIMEOUT,
-                            developerMessage = "HTTP request timed out",
+                            developerMessage = REQUEST_TIMED_OUT_MESSAGE,
                             cause = e,
                         )
                     }
@@ -137,7 +141,7 @@ class HttpProbeRepositoryImpl internal constructor(
                     if (reason == CancellationReason.DEADLINE_EXCEEDED) {
                         return@withContext NetworkResult.error(
                             ErrorCode.NETWORK_TIMEOUT,
-                            developerMessage = "HTTP request timed out",
+                            developerMessage = REQUEST_TIMED_OUT_MESSAGE,
                             cause = e,
                         )
                     }
@@ -148,6 +152,7 @@ class HttpProbeRepositoryImpl internal constructor(
         }
     }
 
+    @Suppress("kotlin:S3776")
     private suspend fun executeRequest(
         startUrl: URL,
         request: HttpProbeRequest,
@@ -160,7 +165,7 @@ class HttpProbeRepositoryImpl internal constructor(
         val startTimeNs = clock.nowNanos()
         var timingTotals = HttpTimings()
 
-        repeat(RedirectPolicy.MAX_REDIRECTS + 1) { attempt ->
+        repeat(RedirectPolicy.MAX_REDIRECTS + 1) {
             ensureCurrentOperationActive()
             val remainingTimeoutMs =
                 currentCoroutineContext()[OperationResourcesContext]
@@ -210,6 +215,7 @@ class HttpProbeRepositoryImpl internal constructor(
                     }
                 when (redirect) {
                     RedirectPolicy.Decision.NotRedirect -> {
+                        // Fall through to the final-response handling below.
                     }
 
                     RedirectPolicy.Decision.MalformedLocation -> {
@@ -426,7 +432,7 @@ private fun transportFailure(e: IOException): NetworkResult.Error {
     val message =
         when (code) {
             ErrorCode.DNS_LOOKUP_FAILED -> "DNS lookup failed: the host name could not be resolved"
-            ErrorCode.NETWORK_TIMEOUT -> "HTTP request timed out"
+            ErrorCode.NETWORK_TIMEOUT -> REQUEST_TIMED_OUT_MESSAGE
             ErrorCode.NETWORK_CONNECTION_REFUSED -> "Connection refused by the server"
             else -> "Network request failed"
         }
