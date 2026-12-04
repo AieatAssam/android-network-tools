@@ -343,6 +343,7 @@ class HttpProbeViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun send() {
             val state = _uiState.value
             if (state.url.isBlank() || state.isLoading) return

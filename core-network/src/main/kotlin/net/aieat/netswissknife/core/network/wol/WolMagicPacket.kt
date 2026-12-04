@@ -60,6 +60,7 @@ object WolMagicPacket {
      * One notation per pattern. The colon/hyphen alternative uses a back-reference so that the
      * separator cannot change mid-address (`AA:BB-CC:…` is rejected).
      */
+    @Suppress("kotlin:S5843") // One pattern per rule, covered by tests.
     private val ACCEPTED_NOTATION =
         Regex(
             "^(?:[0-9A-Fa-f]{2}([:-])(?:[0-9A-Fa-f]{2}\\1){4}[0-9A-Fa-f]{2}" +

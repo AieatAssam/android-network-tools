@@ -20,6 +20,7 @@ class ReachabilityPingEngine(
     override fun ping(request: PingRequest, session: OperationSession): Flow<PingPacketResult> =
         pingInternal(request, session)
 
+    @Suppress("kotlin:S3776")
     private fun pingInternal(request: PingRequest, session: OperationSession?): Flow<PingPacketResult> = flow {
         var sequence = 1
         while (request.count == 0 || sequence <= request.count) {

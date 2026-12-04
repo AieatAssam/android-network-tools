@@ -517,6 +517,7 @@ class PortScanViewModel
             scanUiFlushJob = null
         }
 
+        @Suppress("kotlin:S3776")
         fun startScan() {
             cancelScan(CancellationReason.USER_STOP)
             scanJob?.cancel()

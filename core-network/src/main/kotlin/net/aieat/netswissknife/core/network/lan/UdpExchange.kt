@@ -42,6 +42,8 @@ fun interface CorrelatedUdpExchange {
     ): CorrelatedUdpReply?
 }
 
+// Two interfaces share one delegate, which a header delegation cannot express in an object.
+@Suppress("kotlin:S6514")
 object DefaultUdpExchange : UdpExchange, CorrelatedUdpExchange {
     private val delegate = NetworkBoundUdpExchange(NoOpNetworkBinder)
 
@@ -173,12 +175,11 @@ internal class NetworkBoundUdpExchange(
                 }, bindMulticastDestinations)
             } catch (failure: Throwable) {
                 val created = socket
-                if (created != null && (resources == null || resources.release(created))) {
-                    // newUdpSocket closes a socket when applying the network binding fails. Release
-                    // its operation registration here without issuing a second close. A fatal Error
-                    // can bypass that helper's Exception cleanup, so preserve the outer cleanup for it.
-                    if (failure !is Exception) runCatching { created.close() }
-                }
+                // newUdpSocket closes a socket when applying the network binding fails. Release
+                // its operation registration here without issuing a second close. A fatal Error
+                // can bypass that helper's Exception cleanup, so preserve the outer cleanup for it.
+                val released = created != null && (resources == null || resources.release(created))
+                if (created != null && released && failure !is Exception) runCatching { created.close() }
                 throw failure
             }
         try {

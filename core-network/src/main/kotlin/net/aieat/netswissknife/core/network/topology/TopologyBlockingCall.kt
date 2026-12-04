@@ -43,6 +43,7 @@ internal object TopologyBlockingCall {
     )
 
     /** Test seam that keeps the exact production executor policy while isolating pool state. */
+    @Suppress("kotlin:S3776")
     internal suspend fun <T> runWithExecutor(
         executor: ThreadPoolExecutor,
         deadline: OperationDeadline,

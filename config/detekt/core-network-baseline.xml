@@ -22,45 +22,45 @@
     <ID>ComplexCondition:TopologySnapshotDiff.kt:tokens.any { token -&gt; token.isEmpty() || token.length &gt; 4 || token.any { it !in '0'..'9' &amp;&amp; it !in 'a'..'f' } }</ID>
     <ID>ComplexCondition:TracerouteOperation.kt:TracerouteOperation$maxHops !in 1..64 || timeoutMs !in 500..30_000 || probesPerHop !in 1..5 || maxConcurrentProbes &lt;= 0</ID>
     <ID>ComplexCondition:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$labels.any { label -&gt; label.isEmpty() || label.length &gt; 63 || label.startsWith('-') || label.endsWith('-') }</ID>
-    <ID>CyclomaticComplexMethod:BannerReader.kt:BannerReader$fun read: BannerReadResult</ID>
+    <ID>CyclomaticComplexMethod:BannerReader.kt:BannerReader$@Suppress("kotlin:S3776") fun read: BannerReadResult</ID>
     <ID>CyclomaticComplexMethod:CookieAnalyzer.kt:CookieAnalyzer$private fun analyzeCookie: SecurityHeaderCheck</ID>
-    <ID>CyclomaticComplexMethod:DiscoveryProbes.kt:SocketTcpPresenceProbe$override suspend fun probe: TcpPresence</ID>
-    <ID>CyclomaticComplexMethod:DnsRepositoryImpl.kt:DnsRepositoryImpl$override suspend fun lookup: NetworkResult&lt;DnsResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:DiscoveryProbes.kt:SocketTcpPresenceProbe$@Suppress("kotlin:S3776") override suspend fun probe: TcpPresence</ID>
+    <ID>CyclomaticComplexMethod:DnsRepositoryImpl.kt:DnsRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun lookup: NetworkResult&lt;DnsResult&gt;</ID>
     <ID>CyclomaticComplexMethod:GeoIpRepositoryImpl.kt:IpApiGeoIpProvider$override fun parse: GeoIpParseOutcome</ID>
     <ID>CyclomaticComplexMethod:HostnameMatcher.kt:HostnameMatcher$fun matches: Boolean</ID>
-    <ID>CyclomaticComplexMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun executeRequest: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$override fun scan: Flow&lt;LanScanUpdate&gt;</ID>
+    <ID>CyclomaticComplexMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun executeRequest: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$@Suppress("kotlin:S3776") override fun scan: Flow&lt;LanScanUpdate&gt;</ID>
     <ID>CyclomaticComplexMethod:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$private suspend fun discoverPresence: PresenceResult</ID>
     <ID>CyclomaticComplexMethod:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$private suspend fun enrich: LanHost</ID>
-    <ID>CyclomaticComplexMethod:MdnsDiscoverySession.kt:MdnsDiscoverySession$fun process: MdnsSessionResult</ID>
-    <ID>CyclomaticComplexMethod:NetBiosNameProbe.kt:NetBiosNameProbe.Companion$private fun parseNbstat: String?</ID>
-    <ID>CyclomaticComplexMethod:OperationRunner.kt:OperationRunner$@OptIn(InternalCoroutinesApi::class) suspend fun &lt;T&gt; run: T</ID>
-    <ID>CyclomaticComplexMethod:PingRepositoryImpl.kt:PingRepositoryImpl$private fun runBoundedSession: Flow&lt;PingPacketResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:PingRepositoryImpl.kt:PingRepositoryImpl$private fun runContinuousSession: Flow&lt;PingPacketResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl$private fun scanInternal: Flow&lt;PortScanUpdate&gt;</ID>
-    <ID>CyclomaticComplexMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$private fun scopedDefaultChecker: PortConnectChecker</ID>
-    <ID>CyclomaticComplexMethod:PublicSuffix.kt:PublicSuffix.Rules$fun registrableDomain: String</ID>
-    <ID>CyclomaticComplexMethod:RdapClient.kt:PublicInternetDns$private fun isLocalOrPrivateAddress: Boolean</ID>
+    <ID>CyclomaticComplexMethod:MdnsDiscoverySession.kt:MdnsDiscoverySession$@Suppress("kotlin:S3776") fun process: MdnsSessionResult</ID>
+    <ID>CyclomaticComplexMethod:NetBiosNameProbe.kt:NetBiosNameProbe.Companion$@Suppress("kotlin:S3776") private fun parseNbstat: String?</ID>
+    <ID>CyclomaticComplexMethod:OperationRunner.kt:OperationRunner$@OptIn(InternalCoroutinesApi::class) @Suppress("kotlin:S3776") suspend fun &lt;T&gt; run: T</ID>
+    <ID>CyclomaticComplexMethod:PingRepositoryImpl.kt:PingRepositoryImpl$@Suppress("kotlin:S3776") private fun runBoundedSession: Flow&lt;PingPacketResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:PingRepositoryImpl.kt:PingRepositoryImpl$@Suppress("kotlin:S3776") private fun runContinuousSession: Flow&lt;PingPacketResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl$@Suppress("kotlin:S3776") private fun scanInternal: Flow&lt;PortScanUpdate&gt;</ID>
+    <ID>CyclomaticComplexMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$@Suppress("kotlin:S3776") private fun scopedDefaultChecker: PortConnectChecker</ID>
+    <ID>CyclomaticComplexMethod:PublicSuffix.kt:PublicSuffix.Rules$@Suppress("kotlin:S3776") fun registrableDomain: String</ID>
+    <ID>CyclomaticComplexMethod:RdapClient.kt:PublicInternetDns$@Suppress("kotlin:S3776") private fun isLocalOrPrivateAddress: Boolean</ID>
     <ID>CyclomaticComplexMethod:RdapMapper.kt:RdapMapper$fun map: WhoisResult</ID>
-    <ID>CyclomaticComplexMethod:ReachabilityPingEngine.kt:ReachabilityPingEngine$private fun pingInternal: Flow&lt;PingPacketResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:ReachabilityPingEngine.kt:ReachabilityPingEngine$@Suppress("kotlin:S3776") private fun pingInternal: Flow&lt;PingPacketResult&gt;</ID>
     <ID>CyclomaticComplexMethod:ReservedRanges.kt:ReservedRanges$private fun isPublicIpv4: Boolean</ID>
-    <ID>CyclomaticComplexMethod:ReservedRanges.kt:ReservedRanges$private fun isPublicIpv6: Boolean</ID>
+    <ID>CyclomaticComplexMethod:ReservedRanges.kt:ReservedRanges$@Suppress("kotlin:S3776") private fun isPublicIpv6: Boolean</ID>
     <ID>CyclomaticComplexMethod:ReservedRanges.kt:ReservedRanges$private fun parseIpv6: IntArray?</ID>
-    <ID>CyclomaticComplexMethod:ResourceScope.kt:ResourceScope$override fun close</ID>
-    <ID>CyclomaticComplexMethod:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$private fun runLegacy: Flow&lt;SpeedTestEvent&gt;</ID>
+    <ID>CyclomaticComplexMethod:ResourceScope.kt:ResourceScope$@Suppress("kotlin:S3776") override fun close</ID>
+    <ID>CyclomaticComplexMethod:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$@Suppress("kotlin:S3776") private fun runLegacy: Flow&lt;SpeedTestEvent&gt;</ID>
     <ID>CyclomaticComplexMethod:SubnetUtils.kt:SubnetUtils$internal fun platformInterfaceAddressCandidates: Sequence&lt;InterfaceAddressCandidate&gt;</ID>
-    <ID>CyclomaticComplexMethod:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$override suspend fun inspect: NetworkResult&lt;TlsInspectorResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:TopologyDiscoveryRepositoryImpl.kt:TopologyDiscoveryRepositoryImpl$override fun discover: Flow&lt;TopologyDiscoveryEvent&gt;</ID>
-    <ID>CyclomaticComplexMethod:TopologyParamsValidator.kt:TopologyParamsValidator$fun validate: ValidationResult</ID>
-    <ID>CyclomaticComplexMethod:TopologySnapshotDiff.kt:TopologySnapshotDiffer$private fun tableChanges: TopologyTableChanges</ID>
-    <ID>CyclomaticComplexMethod:TopologySnapshotDiff.kt:private fun canonicalIpv6: String?</ID>
-    <ID>CyclomaticComplexMethod:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$fun normalize: NormalizedWhoisQuery?</ID>
-    <ID>CyclomaticComplexMethod:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$private fun parseIpv6Literal: ByteArray?</ID>
-    <ID>CyclomaticComplexMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun tryRdapLookup: NetworkResult&lt;WhoisResult&gt;?</ID>
-    <ID>CyclomaticComplexMethod:WifiSecurity.kt:WifiSecurity.Companion$fun fromCapabilities: WifiSecurity</ID>
+    <ID>CyclomaticComplexMethod:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun inspect: NetworkResult&lt;TlsInspectorResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:TopologyDiscoveryRepositoryImpl.kt:TopologyDiscoveryRepositoryImpl$@Suppress("kotlin:S3776") override fun discover: Flow&lt;TopologyDiscoveryEvent&gt;</ID>
+    <ID>CyclomaticComplexMethod:TopologyParamsValidator.kt:TopologyParamsValidator$@Suppress("kotlin:S3776") fun validate: ValidationResult</ID>
+    <ID>CyclomaticComplexMethod:TopologySnapshotDiff.kt:TopologySnapshotDiffer$@Suppress("kotlin:S107", "kotlin:S3776") private fun tableChanges: TopologyTableChanges</ID>
+    <ID>CyclomaticComplexMethod:TopologySnapshotDiff.kt:@Suppress("kotlin:S3776") private fun canonicalIpv6: String?</ID>
+    <ID>CyclomaticComplexMethod:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$@Suppress("kotlin:S3776") fun normalize: NormalizedWhoisQuery?</ID>
+    <ID>CyclomaticComplexMethod:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$@Suppress("kotlin:S3776") private fun parseIpv6Literal: ByteArray?</ID>
+    <ID>CyclomaticComplexMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S107", "kotlin:S3776") private suspend fun tryRdapLookup: NetworkResult&lt;WhoisResult&gt;?</ID>
+    <ID>CyclomaticComplexMethod:WifiSecurity.kt:WifiSecurity.Companion$@Suppress("kotlin:S3776") fun fromCapabilities: WifiSecurity</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:DnsRepositoryImpl.kt:DnsRepositoryImpl.Companion$val (a, b, c, d) = ipv4Match.destructured</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:TopologyDiscoveryRepositoryImpl.kt:TopologyDiscoveryRepositoryImpl$val (descrWalk, speedWalk, highSpeedWalk, statusWalk, macWalk) = coroutineScope { val table = TopologyDataTable.INTERFACES val descr = async { safeWalk(client, target, "1.3.6.1.2.1.2.2.1.2", budget, truncationReasons, snmpErrors, sessionRequestLimiter, table, tableObservations) } val speed = async { safeWalk(client, target, "1.3.6.1.2.1.2.2.1.5", budget, truncationReasons, snmpErrors, sessionRequestLimiter, table, tableObservations) } val highSpeed = async { safeWalk(client, target, "1.3.6.1.2.1.31.1.1.1.15", budget, truncationReasons, snmpErrors, sessionRequestLimiter, table, tableObservations) } val status = async { safeWalk(client, target, "1.3.6.1.2.1.2.2.1.8", budget, truncationReasons, snmpErrors, sessionRequestLimiter, table, tableObservations) } val mac = async { safeWalk(client, target, "1.3.6.1.2.1.2.2.1.6", budget, truncationReasons, snmpErrors, sessionRequestLimiter, table, tableObservations) } Quintuple(descr.await(), speed.await(), highSpeed.await(), status.await(), mac.await()) }</ID>
     <ID>DestructuringDeclarationWithTooManyEntries:TopologyDiscoveryRepositoryImpl.kt:TopologyDiscoveryRepositoryImpl$val (interfaces, vlans, lldpResult, cdpResult) = coroutineScope { val interfaces = async { queryInterfaces(snmpClient, target, walkBudget, truncationReasons, snmpErrors, sessionRequestLimiter, tableObservations) } val vlans = async { queryVlans(snmpClient, target, walkBudget, truncationReasons, snmpErrors, sessionRequestLimiter, tableObservations) } val lldp = async { queryLldpNeighbours( snmpClient, target, currentIp, currentHop, params.maxHops, walkBudget, truncationReasons, snmpErrors, linkBudget, sessionRequestLimiter, tableObservations ) } val cdp = async { queryCdpNeighbours( snmpClient, target, currentIp, currentHop, params.maxHops, walkBudget, truncationReasons, snmpErrors, linkBudget, sessionRequestLimiter, tableObservations ) } Quadruple(interfaces.await(), vlans.await(), lldp.await(), cdp.await()) }</ID>
@@ -70,40 +70,40 @@
     <ID>LargeClass:GeoIpRepositoryImplTest.kt:GeoIpRepositoryImplTest</ID>
     <ID>LargeClass:PortScanRepositoryImplTest.kt:PortScanRepositoryImplTest</ID>
     <ID>LargeClass:TopologyDiscoveryRepositoryTest.kt:TopologyDiscoveryRepositoryTest</ID>
-    <ID>LongMethod:DnsRepositoryImpl.kt:DnsRepositoryImpl$override suspend fun lookup: NetworkResult&lt;DnsResult&gt;</ID>
+    <ID>LongMethod:DnsRepositoryImpl.kt:DnsRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun lookup: NetworkResult&lt;DnsResult&gt;</ID>
     <ID>LongMethod:DnsRepositoryOperationSessionTest.kt:DnsRepositoryOperationSessionTest$@Test fun `dnsjava retries truncated udp response over the session scoped tcp socket`</ID>
     <ID>LongMethod:DnsRepositoryOperationSessionTest.kt:DnsRepositoryOperationSessionTest$@Test fun `production dns executor caps workers and queue and rejects before opening a socket`</ID>
-    <ID>LongMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun executeRequest: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>LongMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>LongMethod:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$override fun scan: Flow&lt;LanScanUpdate&gt;</ID>
+    <ID>LongMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun executeRequest: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>LongMethod:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>LongMethod:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$@Suppress("kotlin:S3776") override fun scan: Flow&lt;LanScanUpdate&gt;</ID>
     <ID>LongMethod:LanScanRepositoryImplTest.kt:LanScanRepositoryImplTest$@Test @OptIn(ExperimentalCoroutinesApi::class) fun `scan worker count never exceeds the caller session budget`</ID>
     <ID>LongMethod:LanScanRepositoryImplTest.kt:LanScanRepositoryImplTest$@Test fun `slow collector backpressures completed hosts and scan resumes without loss`</ID>
-    <ID>LongMethod:MdnsDiscoverySession.kt:MdnsDiscoverySession$fun process: MdnsSessionResult</ID>
-    <ID>LongMethod:OperationRunner.kt:OperationRunner$@OptIn(InternalCoroutinesApi::class) suspend fun &lt;T&gt; run: T</ID>
+    <ID>LongMethod:MdnsDiscoverySession.kt:MdnsDiscoverySession$@Suppress("kotlin:S3776") fun process: MdnsSessionResult</ID>
+    <ID>LongMethod:OperationRunner.kt:OperationRunner$@OptIn(InternalCoroutinesApi::class) @Suppress("kotlin:S3776") suspend fun &lt;T&gt; run: T</ID>
     <ID>LongMethod:OperationRunnerTest.kt:OperationRunnerTest$@Test fun `deadline closes resources cancels and joins workers without success emission`</ID>
-    <ID>LongMethod:PingRepositoryImpl.kt:PingRepositoryImpl$private fun runBoundedSession: Flow&lt;PingPacketResult&gt;</ID>
-    <ID>LongMethod:PingRepositoryImpl.kt:PingRepositoryImpl$private fun runContinuousSession: Flow&lt;PingPacketResult&gt;</ID>
-    <ID>LongMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl$private fun scanInternal: Flow&lt;PortScanUpdate&gt;</ID>
-    <ID>LongMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$private fun scopedDefaultChecker: PortConnectChecker</ID>
-    <ID>LongMethod:ResourceScope.kt:ResourceScope$override fun close</ID>
-    <ID>LongMethod:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$private fun runLegacy: Flow&lt;SpeedTestEvent&gt;</ID>
-    <ID>LongMethod:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$private fun runWithTransferEngine: Flow&lt;SpeedTestEvent&gt;</ID>
-    <ID>LongMethod:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$override suspend fun inspect: NetworkResult&lt;TlsInspectorResult&gt;</ID>
+    <ID>LongMethod:PingRepositoryImpl.kt:PingRepositoryImpl$@Suppress("kotlin:S3776") private fun runBoundedSession: Flow&lt;PingPacketResult&gt;</ID>
+    <ID>LongMethod:PingRepositoryImpl.kt:PingRepositoryImpl$@Suppress("kotlin:S3776") private fun runContinuousSession: Flow&lt;PingPacketResult&gt;</ID>
+    <ID>LongMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl$@Suppress("kotlin:S3776") private fun scanInternal: Flow&lt;PortScanUpdate&gt;</ID>
+    <ID>LongMethod:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$@Suppress("kotlin:S3776") private fun scopedDefaultChecker: PortConnectChecker</ID>
+    <ID>LongMethod:ResourceScope.kt:ResourceScope$@Suppress("kotlin:S3776") override fun close</ID>
+    <ID>LongMethod:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$@Suppress("kotlin:S3776") private fun runLegacy: Flow&lt;SpeedTestEvent&gt;</ID>
+    <ID>LongMethod:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$@Suppress("kotlin:S3776") private fun runWithTransferEngine: Flow&lt;SpeedTestEvent&gt;</ID>
+    <ID>LongMethod:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun inspect: NetworkResult&lt;TlsInspectorResult&gt;</ID>
     <ID>LongMethod:TopologyBlockingCallTest.kt:TopologyBlockingCallTest$@Test fun `cancellation between active check and executor enqueue removes the late queued task`</ID>
-    <ID>LongMethod:TopologyDiscoveryRepositoryImpl.kt:TopologyDiscoveryRepositoryImpl$override fun discover: Flow&lt;TopologyDiscoveryEvent&gt;</ID>
+    <ID>LongMethod:TopologyDiscoveryRepositoryImpl.kt:TopologyDiscoveryRepositoryImpl$@Suppress("kotlin:S3776") override fun discover: Flow&lt;TopologyDiscoveryEvent&gt;</ID>
     <ID>LongMethod:TopologyDiscoveryRepositoryTest.kt:TopologyDiscoveryRepositoryTest$@Test fun `late listener recreating a socket is closed after one-shot init timeout`</ID>
     <ID>LongMethod:TopologyDiscoveryRepositoryTest.kt:TopologyDiscoveryRepositoryTest$@Test fun `repository caps scalar GET requests across sessions and resumes queued request after cancellation`</ID>
     <ID>LongMethod:TopologyDiscoveryRepositoryTest.kt:TopologyDiscoveryRepositoryTest$@Test fun `repository walk cap is shared across sessions and releases queued work after cancellation`</ID>
-    <ID>LongMethod:TopologyParamsValidator.kt:TopologyParamsValidator$fun validate: ValidationResult</ID>
-    <ID>LongMethod:TopologySnapshotDiff.kt:TopologySnapshotDiffer$private fun classifyProtocolChanges: Map&lt;TopologyDataTable, TopologyTableChanges&gt;</ID>
-    <ID>LongMethod:TopologySnapshotDiff.kt:TopologySnapshotDiffer$private fun tableChanges: TopologyTableChanges</ID>
-    <ID>LongMethod:TopologySnapshotDiff.kt:private fun canonicalIpv6: String?</ID>
+    <ID>LongMethod:TopologyParamsValidator.kt:TopologyParamsValidator$@Suppress("kotlin:S3776") fun validate: ValidationResult</ID>
+    <ID>LongMethod:TopologySnapshotDiff.kt:TopologySnapshotDiffer$@Suppress("kotlin:S3776") private fun classifyProtocolChanges: Map&lt;TopologyDataTable, TopologyTableChanges&gt;</ID>
+    <ID>LongMethod:TopologySnapshotDiff.kt:TopologySnapshotDiffer$@Suppress("kotlin:S107", "kotlin:S3776") private fun tableChanges: TopologyTableChanges</ID>
+    <ID>LongMethod:TopologySnapshotDiff.kt:@Suppress("kotlin:S3776") private fun canonicalIpv6: String?</ID>
     <ID>LongMethod:TopologySnapshotDiffTest.kt:TopologySnapshotDiffTest$@Test fun `full graph diff is stable when node link interface and VLAN lists are permuted`</ID>
     <ID>LongMethod:TopologySnmpAdapterSaturationTest.kt:TopologySnmpAdapterSaturationTest$@Test fun `SNMP initialization rejects overflow and recovers queued capacity without opening rejected transport`</ID>
-    <ID>LongMethod:WhoisBlockingTransport.kt:WhoisBlockingTransport$suspend fun query: Pair&lt;Long, String&gt;</ID>
+    <ID>LongMethod:WhoisBlockingTransport.kt:WhoisBlockingTransport$@Suppress("kotlin:S107", "kotlin:S3776") suspend fun query: Pair&lt;Long, String&gt;</ID>
     <ID>LongMethod:WhoisBlockingTransportTest.kt:WhoisBlockingTransportTest$@Test fun `production executor runs two resolver calls queues sixteen and rejects overflow before socket creation`</ID>
-    <ID>LongMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
-    <ID>LongMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>LongMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>LongMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
     <ID>LongMethod:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performIpAsnLookup: NetworkResult&lt;WhoisResult&gt;</ID>
     <ID>LoopWithTooManyJumpStatements:BannerReader.kt:BannerReader$while</ID>
     <ID>LoopWithTooManyJumpStatements:GeoIpRepositoryImpl.kt:GeoIpRepositoryImpl$for</ID>
@@ -531,9 +531,9 @@
     <ID>MaxLineLength:WhoisRepository.kt:WhoisRepository$WhoisProtocol.RDAP -&gt; NetworkResult.error(ErrorCode.WHOIS_UNAVAILABLE, developerMessage = "RDAP is not supported by this repository")</ID>
     <ID>MaxLineLength:WhoisRepository.kt:WhoisRepository$suspend</ID>
     <ID>MaxLineLength:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$if (query.isBlank()) return NetworkResult.error(ErrorCode.QUERY_BLANK, developerMessage = "Query must not be blank")</ID>
-    <ID>NestedBlockDepth:MdnsDiscoverySession.kt:MdnsDiscoverySession$fun process: MdnsSessionResult</ID>
-    <ID>NestedBlockDepth:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$private fun scopedDefaultChecker: PortConnectChecker</ID>
-    <ID>NestedBlockDepth:ResourceScope.kt:ResourceScope$override fun close</ID>
+    <ID>NestedBlockDepth:MdnsDiscoverySession.kt:MdnsDiscoverySession$@Suppress("kotlin:S3776") fun process: MdnsSessionResult</ID>
+    <ID>NestedBlockDepth:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$@Suppress("kotlin:S3776") private fun scopedDefaultChecker: PortConnectChecker</ID>
+    <ID>NestedBlockDepth:ResourceScope.kt:ResourceScope$@Suppress("kotlin:S3776") override fun close</ID>
     <ID>NestedBlockDepth:SpeedTestRepositoryImpl.kt:SpeedTestRepositoryImpl$private suspend fun runManagedDownload</ID>
     <ID>ReturnCount:CountryFlags.kt:CountryFlags$private fun normalize: String?</ID>
     <ID>ReturnCount:DnsRepositoryImpl.kt:DnsRepositoryImpl.Companion$internal fun normalizeDomain: String</ID>
@@ -555,31 +555,31 @@
     <ID>ReturnCount:HostnameMatcher.kt:HostnameMatcher$private fun normalizeDnsPattern: String?</ID>
     <ID>ReturnCount:HostnameMatcher.kt:HostnameMatcher$private fun parseIpLiteral: ByteArray?</ID>
     <ID>ReturnCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private fun responseCharset: Charset</ID>
-    <ID>ReturnCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun executeRequest: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>ReturnCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>ReturnCount:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$private suspend fun discoverPresence: PresenceResult</ID>
+    <ID>ReturnCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun executeRequest: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>ReturnCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>ReturnCount:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun discoverPresence: PresenceResult</ID>
     <ID>ReturnCount:LocalDestinationPolicy.kt:LocalDestinationPolicy$fun isLocal: Boolean</ID>
     <ID>ReturnCount:LocalDestinationPolicy.kt:LocalDestinationPolicy.Companion$fun parseAddress: ParsedAddress?</ID>
     <ID>ReturnCount:LocalDestinationPolicy.kt:LocalDestinationPolicy.Companion$fun parseCidr: ParsedSubnet?</ID>
     <ID>ReturnCount:LocalDestinationPolicy.kt:LocalDestinationPolicy.ParsedSubnet$fun contains: Boolean</ID>
     <ID>ReturnCount:MdnsReverseNameProbe.kt:MdnsReverseNameProbe$override suspend fun probePresence: LocalProtocolReply?</ID>
     <ID>ReturnCount:NetBiosNameProbe.kt:NetBiosNameProbe$override suspend fun probePresence: LocalProtocolReply?</ID>
-    <ID>ReturnCount:NetBiosNameProbe.kt:NetBiosNameProbe.Companion$private fun parseNbstat: String?</ID>
-    <ID>ReturnCount:NetBiosNameProbe.kt:NetBiosNameProbe.Companion$private fun skipDnsName: Int?</ID>
-    <ID>ReturnCount:NetworkCache.kt:NetworkCache$suspend fun getOrLoad: NetworkCacheResult&lt;V&gt;</ID>
+    <ID>ReturnCount:NetBiosNameProbe.kt:NetBiosNameProbe.Companion$@Suppress("kotlin:S3776") private fun parseNbstat: String?</ID>
+    <ID>ReturnCount:NetBiosNameProbe.kt:NetBiosNameProbe.Companion$@Suppress("kotlin:S3776") private fun skipDnsName: Int?</ID>
+    <ID>ReturnCount:NetworkCache.kt:NetworkCache$@Suppress("kotlin:S3776") suspend fun getOrLoad: NetworkCacheResult&lt;V&gt;</ID>
     <ID>ReturnCount:PublicSuffix.kt:PublicSuffix$private fun isValidAsciiLabel: Boolean</ID>
     <ID>ReturnCount:PublicSuffix.kt:PublicSuffix$private fun resolve: String</ID>
     <ID>ReturnCount:RdapClient.kt:DnsBootstrap.Companion$private fun validatedBaseUrl: HttpUrl?</ID>
-    <ID>ReturnCount:RdapClient.kt:PublicInternetDns$private fun isLocalOrPrivateAddress: Boolean</ID>
+    <ID>ReturnCount:RdapClient.kt:PublicInternetDns$@Suppress("kotlin:S3776") private fun isLocalOrPrivateAddress: Boolean</ID>
     <ID>ReturnCount:RdapClient.kt:RdapClient.Companion$private fun cacheFreshnessMillis: Long</ID>
     <ID>ReturnCount:RedirectPolicy.kt:RedirectPolicy$fun evaluate: Decision</ID>
     <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$fun isLocalNetworkLiteral: Boolean</ID>
     <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$fun isPublicGlobalLiteral: Boolean</ID>
-    <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$private fun isPublicIpv6: Boolean</ID>
+    <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$@Suppress("kotlin:S3776") private fun isPublicIpv6: Boolean</ID>
     <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$private fun parseHextets: List&lt;Int&gt;?</ID>
     <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$private fun parseIpv4: IntArray?</ID>
     <ID>ReturnCount:ReservedRanges.kt:ReservedRanges$private fun parseIpv6: IntArray?</ID>
-    <ID>ReturnCount:SessionIoClientFactory.kt:SessionIoClientFactory$private fun &lt;T&gt; submit: CompletableFuture&lt;T&gt;</ID>
+    <ID>ReturnCount:SessionIoClientFactory.kt:SessionIoClientFactory$@Suppress("kotlin:S3776") private fun &lt;T&gt; submit: CompletableFuture&lt;T&gt;</ID>
     <ID>ReturnCount:SessionIoClientFactory.kt:SessionIoClientFactory$private fun isPeer: Boolean</ID>
     <ID>ReturnCount:Snmp4jClientImpl.kt:BoundedSnmpWalkCollector$private fun collect: Boolean</ID>
     <ID>ReturnCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$private suspend fun ensureAuthoritativeEngineId</ID>
@@ -587,7 +587,7 @@
     <ID>ReturnCount:SnmpWalkBudget.kt:SnmpWalkBudget$@Synchronized internal fun tryReserve: Reservation</ID>
     <ID>ReturnCount:SubnetUtils.kt:SubnetUtils$fun contains: Boolean</ID>
     <ID>ReturnCount:SubnetUtils.kt:SubnetUtils$fun isValidCidr: Boolean</ID>
-    <ID>ReturnCount:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$override suspend fun inspect: NetworkResult&lt;TlsInspectorResult&gt;</ID>
+    <ID>ReturnCount:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun inspect: NetworkResult&lt;TlsInspectorResult&gt;</ID>
     <ID>ReturnCount:TopologyMibParser.kt:TopologyMibParser$fun hexOctetsToIpv4: String?</ID>
     <ID>ReturnCount:TopologyNodeParser.kt:TopologyNodeParser$fun parseCapabilities: Set&lt;DeviceCapability&gt;</ID>
     <ID>ReturnCount:TopologyNodeParser.kt:TopologyNodeParser$fun parseFirmwareVersion: String?</ID>
@@ -598,45 +598,46 @@
     <ID>ReturnCount:TopologySnapshotDiff.kt:fun groups: List&lt;Int&gt;?</ID>
     <ID>ReturnCount:TopologySnapshotDiff.kt:private fun String.snapshotIdentity: String</ID>
     <ID>ReturnCount:TopologySnapshotDiff.kt:private fun canonicalIpv4: String?</ID>
-    <ID>ReturnCount:TopologySnapshotDiff.kt:private fun canonicalIpv6: String?</ID>
+    <ID>ReturnCount:TopologySnapshotDiff.kt:@Suppress("kotlin:S3776") private fun canonicalIpv6: String?</ID>
     <ID>ReturnCount:UdpExchange.kt:NetworkBoundUdpExchange$override suspend fun exchangeCorrelated: CorrelatedUdpReply?</ID>
-    <ID>ReturnCount:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$fun normalize: NormalizedWhoisQuery?</ID>
+    <ID>ReturnCount:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$@Suppress("kotlin:S3776") fun normalize: NormalizedWhoisQuery?</ID>
     <ID>ReturnCount:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$private fun parseIpv4: List&lt;Int&gt;?</ID>
     <ID>ReturnCount:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$private fun parseIpv6Groups: List&lt;Int&gt;?</ID>
-    <ID>ReturnCount:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$private fun parseIpv6Literal: ByteArray?</ID>
+    <ID>ReturnCount:WhoisQueryTypeDetector.kt:WhoisQueryTypeDetector$@Suppress("kotlin:S3776") private fun parseIpv6Literal: ByteArray?</ID>
     <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
     <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private fun getTldFallback: String?</ID>
-    <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
     <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performIpAsnLookup: NetworkResult&lt;WhoisResult&gt;</ID>
-    <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun tryRdapLookup: NetworkResult&lt;WhoisResult&gt;?</ID>
+    <ID>ReturnCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S107", "kotlin:S3776") private suspend fun tryRdapLookup: NetworkResult&lt;WhoisResult&gt;?</ID>
     <ID>ReturnCount:WhoisResponseParser.kt:WhoisResponseParser$fun parseDate: Long?</ID>
     <ID>ReturnCount:WifiSecurity.kt:WifiSecurity.Companion$private fun parseQualifiedAuthMarkers: List&lt;String&gt;</ID>
     <ID>SwallowedException:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$e: ConnectException</ID>
     <ID>SwallowedException:PortScanRepositoryImpl.kt:PortScanRepositoryImpl.Companion$e: SocketTimeoutException</ID>
     <ID>SwallowedException:RdapClient.kt:RdapClient$readFailure: RdapResponseReadException</ID>
     <ID>ThrowsCount:BoundSockets.kt:private fun &lt;T : Closeable&gt; NetworkBinder.createBoundSocket: T</ID>
-    <ID>ThrowsCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
-    <ID>ThrowsCount:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$private suspend fun enrich: LanHost</ID>
+    <ID>ThrowsCount:HttpProbeRepositoryImpl.kt:HttpProbeRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun probeInternal: NetworkResult&lt;HttpProbeResult&gt;</ID>
+    <ID>ThrowsCount:LanScanRepositoryImpl.kt:LanScanRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun enrich: LanHost</ID>
     <ID>ThrowsCount:OkHttpEngine.kt:internal fun validateResponseHeaderLimits</ID>
-    <ID>ThrowsCount:OperationRunner.kt:OperationRunner$@OptIn(InternalCoroutinesApi::class) suspend fun &lt;T&gt; run: T</ID>
+    <ID>ThrowsCount:OperationRunner.kt:OperationRunner$@OptIn(InternalCoroutinesApi::class) @Suppress("kotlin:S3776") suspend fun &lt;T&gt; run: T</ID>
     <ID>ThrowsCount:PortScanBlockingResolver.kt:PortScanBlockingResolver$suspend fun resolve: java.net.InetAddress</ID>
     <ID>ThrowsCount:PortScanRepositoryImpl.kt:P10TlsSubjectProbe$override fun inspect: String?</ID>
     <ID>ThrowsCount:RdapClient.kt:DnsBootstrap.Companion$fun parse: DnsBootstrap</ID>
-    <ID>ThrowsCount:RdapClient.kt:RdapClient$private suspend fun cachedOrFetchBootstrap: DnsBootstrap</ID>
+    <ID>ThrowsCount:RdapClient.kt:RdapClient$@Suppress("kotlin:S3776") private suspend fun cachedOrFetchBootstrap: DnsBootstrap</ID>
     <ID>ThrowsCount:RdapClient.kt:RdapClient$suspend fun lookup: RdapLookupResult</ID>
-    <ID>ThrowsCount:ResourceScope.kt:ResourceScope$override fun close</ID>
-    <ID>ThrowsCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$@OptIn(InternalCoroutinesApi::class) override suspend fun get: String?</ID>
-    <ID>ThrowsCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$@OptIn(InternalCoroutinesApi::class) override suspend fun walk: SnmpWalkResult</ID>
+    <ID>ThrowsCount:ResourceScope.kt:ResourceScope$@Suppress("kotlin:S3776") override fun close</ID>
+    <ID>ThrowsCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$@OptIn(InternalCoroutinesApi::class) @Suppress("kotlin:S3776") override suspend fun get: String?</ID>
+    <ID>ThrowsCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$@OptIn(InternalCoroutinesApi::class) @Suppress("kotlin:S3776") override suspend fun walk: SnmpWalkResult</ID>
     <ID>ThrowsCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$private fun initializeBlocking</ID>
     <ID>ThrowsCount:Snmp4jClientImpl.kt:Snmp4jClientImpl$private suspend fun ensureInitialized</ID>
     <ID>ThrowsCount:TlsInspectorRepositoryFakeEngineTest.kt:TlsInspectorRepositoryFakeEngineTest.FakeEngine.&lt;no name provided&gt;$override fun handshake</ID>
     <ID>ThrowsCount:TlsInspectorRepositoryImpl.kt:TlsInspectorRepositoryImpl$private suspend fun performHandshake: TimedHandshake</ID>
     <ID>ThrowsCount:UdpExchange.kt:NetworkBoundUdpExchange$private fun openSocket: DatagramSocket</ID>
     <ID>ThrowsCount:UsmUserSpecFactory.kt:UsmUserSpecFactory$fun from: UsmUserSpec</ID>
-    <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
-    <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") override suspend fun lookup: NetworkResult&lt;WhoisResult&gt;</ID>
+    <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S3776") private suspend fun performDomainLookup: NetworkResult&lt;WhoisResult&gt;</ID>
     <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun performIpAsnLookup: NetworkResult&lt;WhoisResult&gt;</ID>
-    <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$private suspend fun tryRdapLookup: NetworkResult&lt;WhoisResult&gt;?</ID>
+    <ID>ThrowsCount:WhoisRepositoryImpl.kt:WhoisRepositoryImpl$@Suppress("kotlin:S107", "kotlin:S3776") private suspend fun tryRdapLookup: NetworkResult&lt;WhoisResult&gt;?</ID>
     <ID>TooGenericExceptionCaught:BoundSockets.kt:error: Exception</ID>
     <ID>TooGenericExceptionCaught:CancellableSnmpSession.kt:CancellableSnmpSession$failure: Throwable</ID>
     <ID>TooGenericExceptionCaught:DnsRepositoryImpl.kt:DnsRepositoryImpl$e: Exception</ID>

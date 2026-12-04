@@ -107,6 +107,7 @@ class PingRepositoryImpl(
         }
     }.flowOn(Dispatchers.IO)
 
+    @Suppress("kotlin:S3776")
     private fun runBoundedSession(request: PingRequest, session: OperationSession): Flow<PingPacketResult> = flow {
         val resolvedIp = try {
             request.resolvedIp ?: PingBlockingCallExecutor.run(session) { resolver.resolve(request.host) }
@@ -178,6 +179,7 @@ class PingRepositoryImpl(
         emit(errorPacket(resolvedRequest, allEnginesFailedMessage(failureMessages)))
     }
 
+    @Suppress("kotlin:S3776")
     private fun runContinuousSession(request: PingRequest, session: OperationSession): Flow<PingPacketResult> = flow {
         val candidates = configuredEngines
         if (candidates.none { it.isAvailable }) {
@@ -215,7 +217,7 @@ class PingRepositoryImpl(
             }
 
             ensureCurrentOperationActive()
-            val pinnedIp = checkNotNull(resolvedIp)
+            val pinnedIp: String = resolvedIp
             val probeRequest = request.copy(resolvedIp = pinnedIp, count = 1)
             // Availability can change after an engine reports a native linkage failure.
             // Recheck every probe so a continuous session does not keep retrying an

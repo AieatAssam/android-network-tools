@@ -70,6 +70,8 @@ object RedirectPolicy {
             else -> 80
         }
 
+    // URL(String) accepts inputs URI rejects; parsing stays lenient on purpose.
+    @Suppress("kotlin:S1874")
     private fun withoutUserInfo(url: URL): URL = URL(url.protocol, url.host, url.port, url.file)
 
     private fun redirectRequest(

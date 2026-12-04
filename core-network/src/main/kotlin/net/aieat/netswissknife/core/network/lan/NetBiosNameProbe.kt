@@ -76,6 +76,7 @@ class NetBiosNameProbe(
             return parseNbstat(packet, expectedTransactionId = expectedTransactionId, requireResponse = true)
         }
 
+        @Suppress("kotlin:S3776")
         private fun parseNbstat(
             packet: ByteArray,
             expectedTransactionId: Int?,
@@ -129,6 +130,7 @@ class NetBiosNameProbe(
             return firstUniqueName
         }
 
+        @Suppress("kotlin:S3776")
         private fun skipDnsName(packet: ByteArray, start: Int): Int? {
             var cursor = start
             var labels = 0

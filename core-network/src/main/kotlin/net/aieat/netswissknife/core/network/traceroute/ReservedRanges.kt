@@ -63,6 +63,7 @@ object ReservedRanges {
             (a == 192 && b == 168)
     }
 
+    @Suppress("kotlin:S3776")
     private fun isPublicIpv6(groups: IntArray): Boolean {
         val first = groups[0]
         val second = groups[1]

@@ -67,7 +67,9 @@ internal interface MdnsSocket {
     var soTimeout: Int
     var networkInterface: NetworkInterface?
         get() = null
-        set(_) {}
+        set(_) {
+            // The fake socket has no interface to bind.
+        }
 
     fun bindToNetwork(binder: NetworkBinder) = Unit
 
@@ -210,6 +212,9 @@ class MdnsRepositoryImpl
 
         companion object {
             private const val MDNS_PORT = 5353
+
+            // The mDNS multicast group is fixed by RFC 6762.
+            @Suppress("kotlin:S1313")
             private const val MDNS_GROUP = "224.0.0.251"
             private const val META_QUERY = "_services._dns-sd._udp.local."
             private const val BUFFER_SIZE = MdnsOperation.RECEIVE_BUFFER_SIZE_BYTES
@@ -229,6 +234,7 @@ class MdnsRepositoryImpl
                 )
             }
 
+        @Suppress("kotlin:S3776")
         override fun discover(
             timeoutMs: Long,
             operationSession: OperationSession,
@@ -278,6 +284,7 @@ class MdnsRepositoryImpl
             val networkInterrupted: Boolean = false,
         )
 
+        @Suppress("kotlin:S3776")
         private suspend fun OperationContext.runDiscovery(
             scanWindowMs: Long,
             collector: SendChannel<MdnsUpdate>,
@@ -598,7 +605,7 @@ private fun collectRecords(
     message: Message,
     discovery: MdnsDiscoverySession,
     maxRecordsPerPacket: Int,
-): MutableList<MdnsSessionRecord> {
+): List<MdnsSessionRecord> {
     val records = mutableListOf<MdnsSessionRecord>()
     recordsLoop@ for (section in listOf(Section.ANSWER, Section.AUTHORITY, Section.ADDITIONAL)) {
         for (record in message.getSection(section)) {

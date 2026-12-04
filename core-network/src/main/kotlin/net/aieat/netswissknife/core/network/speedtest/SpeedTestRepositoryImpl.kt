@@ -34,6 +34,11 @@ import java.security.SecureRandom
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
 
+private fun timedOut(phase: SpeedTestPhase): SpeedTestEvent.Failed {
+    val error = ErrorInfo(ErrorCode.NETWORK_TIMEOUT, developerMessage = "Speed test timed out")
+    return SpeedTestEvent.Failed(phase, error)
+}
+
 /** Streams bytes for a fixed wall-clock [duration][Long], invoking [onChunk] for every
  * read/write with the number of bytes moved and the elapsed time since the stream started. */
 internal typealias ByteStreamFn = suspend (durationMs: Long, onChunk: suspend (bytesTransferred: Int, elapsedMs: Long) -> Unit) -> Unit
@@ -275,6 +280,7 @@ class SpeedTestRepositoryImpl(
             runLegacy(operationSession)
         }
 
+    @Suppress("kotlin:S3776")
     private fun runLegacy(operationSession: OperationSession): Flow<SpeedTestEvent> =
         channelFlow {
             var currentPhase = SpeedTestPhase.LATENCY
@@ -343,19 +349,20 @@ class SpeedTestRepositoryImpl(
                 }
             } catch (cancelled: CancellationException) {
                 if (operationSession.cancellationReason == CancellationReason.DEADLINE_EXCEEDED) {
-                    send(SpeedTestEvent.Failed(currentPhase, ErrorInfo(ErrorCode.NETWORK_TIMEOUT, developerMessage = "Speed test timed out")))
+                    send(timedOut(currentPhase))
                 } else {
                     throw cancelled
                 }
             } catch (deadline: OperationDeadlineExceededException) {
                 if (operationSession.cancellationReason == CancellationReason.DEADLINE_EXCEEDED) {
-                    send(SpeedTestEvent.Failed(currentPhase, ErrorInfo(ErrorCode.NETWORK_TIMEOUT, developerMessage = "Speed test timed out")))
+                    send(timedOut(currentPhase))
                 } else {
                     throw deadline
                 }
             }
         }.flowOn(Dispatchers.IO)
 
+    @Suppress("kotlin:S3776")
     private fun runWithTransferEngine(
         operationSession: OperationSession,
         engine: TransferEngine,
@@ -443,13 +450,13 @@ class SpeedTestRepositoryImpl(
                 }
             } catch (cancelled: CancellationException) {
                 if (operationSession.cancellationReason == CancellationReason.DEADLINE_EXCEEDED) {
-                    send(SpeedTestEvent.Failed(currentPhase, ErrorInfo(ErrorCode.NETWORK_TIMEOUT, developerMessage = "Speed test timed out")))
+                    send(timedOut(currentPhase))
                 } else {
                     throw cancelled
                 }
             } catch (failure: Exception) {
                 if (operationSession.cancellationReason == CancellationReason.DEADLINE_EXCEEDED) {
-                    send(SpeedTestEvent.Failed(currentPhase, ErrorInfo(ErrorCode.NETWORK_TIMEOUT, developerMessage = "Speed test timed out")))
+                    send(timedOut(currentPhase))
                 } else {
                     ensureCurrentOperationActive()
                     send(SpeedTestEvent.Failed(currentPhase, transferFailure(currentPhase, failure)))

@@ -9,6 +9,8 @@ import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.contentOrNull
 import java.util.Locale
 
+private const val IP_NETWORK_CLASS = "ip network"
+
 /** Converts one RFC 9083 RDAP response into the existing WHOIS presentation model. */
 object RdapMapper {
     private val json = Json {
@@ -194,12 +196,14 @@ object RdapMapper {
 
     private fun RdapResponse.matchesQueryType(type: WhoisQueryType): Boolean = when (type) {
         WhoisQueryType.DOMAIN -> objectClassName == "domain"
-        WhoisQueryType.IPV4 -> objectClassName == "ip network" && (ipVersion == null || ipVersion.equals("v4", true))
-        WhoisQueryType.IPV6 -> objectClassName == "ip network" && (ipVersion == null || ipVersion.equals("v6", true))
+        WhoisQueryType.IPV4 -> isIpNetwork(objectClassName) && (ipVersion == null || ipVersion.equals("v4", true))
+        WhoisQueryType.IPV6 -> isIpNetwork(objectClassName) && (ipVersion == null || ipVersion.equals("v6", true))
         WhoisQueryType.ASN -> objectClassName == "autnum"
     }
 
-    private val SUPPORTED_CLASSES = setOf("domain", "ip network", "autnum")
+    private fun isIpNetwork(objectClassName: String?): Boolean = objectClassName == IP_NETWORK_CLASS
+
+    private val SUPPORTED_CLASSES = setOf("domain", IP_NETWORK_CLASS, "autnum")
     private val EVENT_ACTIONS = setOf("registration", "expiration", "expiry", "last changed")
     private const val MAX_AUTNUM = 4_294_967_295L
 }

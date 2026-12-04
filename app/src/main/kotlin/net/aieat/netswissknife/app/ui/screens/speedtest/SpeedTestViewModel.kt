@@ -140,6 +140,7 @@ class SpeedTestViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun startTest() {
             operationSession?.cancel(CancellationReason.USER_STOP)
             operationSession = null
@@ -169,7 +170,12 @@ class SpeedTestViewModel
                         session = runSession
                         operationSession = runSession
                         var serverInfo: ServerInfo? = null
+
+                        // Both lists are appended to through the phase alias below.
+                        @Suppress("kotlin:S6524")
                         var loadedDown = mutableListOf<LatencySample>()
+
+                        @Suppress("kotlin:S6524")
                         var loadedUp = mutableListOf<LatencySample>()
                         speedTestUseCase(runSession, runConfig).collect { event ->
                             when (event) {

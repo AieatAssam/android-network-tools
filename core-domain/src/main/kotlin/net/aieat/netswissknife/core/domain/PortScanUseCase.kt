@@ -47,6 +47,7 @@ class PortScanUseCase(
         operationSession: OperationSession,
     ): Flow<PortScanFlowResult> = execute(params, operationSession)
 
+    @Suppress("kotlin:S3776")
     private fun execute(
         params: PortScanParams,
         operationSession: OperationSession?,

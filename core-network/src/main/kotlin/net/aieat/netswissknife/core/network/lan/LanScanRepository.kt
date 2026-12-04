@@ -25,6 +25,8 @@ interface LanScanRepository {
      * @return A [Flow] of [LanScanUpdate] events, always ending with [LanScanUpdate.ScanComplete].
      */
     @Deprecated("Use scan(LanScanRequest) so the real gateway can be supplied")
+    // Kept for one release for callers compiled against the original API.
+    @Suppress("kotlin:S1133")
     fun scan(subnet: String, timeoutMs: Int, concurrency: Int): Flow<LanScanUpdate> =
         scan(LanScanRequest(subnet, timeoutMs, concurrency))
 }

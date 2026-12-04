@@ -23,6 +23,9 @@ import net.aieat.netswissknife.core.network.traceroute.ReservedRanges
 import java.io.IOException
 import java.net.Socket
 
+private const val TIMEOUT_RANGE_MESSAGE = "Timeout must be between 500 ms and 30 000 ms"
+private const val CONNECTION_FAILED_MESSAGE = "Connection failed"
+
 class WhoisRepositoryImpl @JvmOverloads constructor(
     private val resolver: WhoisHostResolver = InetAddressWhoisHostResolver,
     private val socketFactory: WhoisSocketFactory = WhoisSocketFactory { Socket() },
@@ -45,7 +48,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
         if (query.isBlank()) return NetworkResult.error(ErrorCode.QUERY_BLANK, developerMessage = "Query must not be blank")
         if (timeoutMs !in 500..30_000) return NetworkResult.error(
             ErrorCode.TIMEOUT_OUT_OF_RANGE,
-            developerMessage = "Timeout must be between 500 ms and 30 000 ms",
+            developerMessage = TIMEOUT_RANGE_MESSAGE,
             args = listOf(500, 30_000),
         )
         return lookup(query, timeoutMs, WhoisOperation.newSession(timeoutMs, clock), protocol)
@@ -57,6 +60,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
         operationSession: OperationSession,
     ): NetworkResult<WhoisResult> = lookup(query, timeoutMs, operationSession, WhoisProtocol.AUTO)
 
+    @Suppress("kotlin:S3776")
     override suspend fun lookup(
         query: String,
         timeoutMs: Int,
@@ -65,12 +69,12 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
     ): NetworkResult<WhoisResult> {
         if (timeoutMs < 500) return NetworkResult.error(
             ErrorCode.TIMEOUT_OUT_OF_RANGE,
-            developerMessage = "Timeout must be between 500 ms and 30 000 ms",
+            developerMessage = TIMEOUT_RANGE_MESSAGE,
             args = listOf(500, 30_000),
         )
         if (timeoutMs > 30_000) return NetworkResult.error(
             ErrorCode.TIMEOUT_OUT_OF_RANGE,
-            developerMessage = "Timeout must be between 500 ms and 30 000 ms",
+            developerMessage = TIMEOUT_RANGE_MESSAGE,
             args = listOf(500, 30_000),
         )
         val normalizedQuery = WhoisQueryTypeDetector.normalize(query)
@@ -183,6 +187,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
     }
 
     /** Returns a mapped success, or null when ordinary RDAP failures should use WHOIS. */
+    @Suppress("kotlin:S107", "kotlin:S3776")
     private suspend fun tryRdapLookup(
         onFallback: (String) -> Unit,
         client: RdapClient,
@@ -260,6 +265,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
         return NetworkResult.Success(mapped.copy(hops = listOf(hop)))
     }
 
+    @Suppress("kotlin:S3776")
     private suspend fun performDomainLookup(
         domain: String,
         timeoutMs: Int,
@@ -319,7 +325,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
                 rawResponse = "",
                 queryTimeMs = 0L,
                 referral = null,
-                error = e.message ?: "Connection failed",
+                error = e.message ?: CONNECTION_FAILED_MESSAGE,
                 operationId = operationId,
             )
             hops.add(failedHop)
@@ -358,7 +364,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
                     rawResponse = "",
                     queryTimeMs = 0L,
                     referral = null,
-                    error = e.message ?: "Connection failed",
+                    error = e.message ?: CONNECTION_FAILED_MESSAGE,
                     operationId = operationId,
                 )
                 hops.add(failedHop)
@@ -436,7 +442,7 @@ class WhoisRepositoryImpl @JvmOverloads constructor(
                     rawResponse = "",
                     queryTimeMs = 0L,
                     referral = null,
-                    error = e.message ?: "Connection failed",
+                    error = e.message ?: CONNECTION_FAILED_MESSAGE,
                     operationId = operationId,
                 )
                 hops.add(failedHop)

@@ -21,6 +21,9 @@ buildscript {
         classpath("org.jdom:jdom2:2.0.6.1")
         classpath("org.apache.commons:commons-lang3:3.22.0")
         classpath("org.apache.httpcomponents:httpclient:4.5.14")
+        // GHSA-xxph-c9ww-hj94: Guava up to 33.7.1 allocates unbounded memory
+        // when deserializing its compact collections.
+        classpath("com.google.guava:guava:33.7.2-jre")
     }
     configurations.classpath {
         resolutionStrategy.force("org.freemarker:freemarker:2.3.35")
@@ -59,8 +62,32 @@ val buildToolSecurityPins = mapOf(
     ),
 )
 
+// GHSA-xxph-c9ww-hj94: Guava up to 33.7.1 allocates unbounded memory when
+// deserializing its compact collections. It reaches this build only through
+// tooling (lint, Hilt and KSP processors), never the app runtime, but every
+// request is raised to the patched release, keeping its -jre or -android flavor.
+val patchedGuava = listOf(33, 7, 2)
+
+fun isOlderThanPatchedGuava(version: String): Boolean {
+    val parts = version.substringBefore('-').split('.').map { it.toIntOrNull() ?: 0 }
+    patchedGuava.forEachIndexed { index, patched ->
+        val part = parts.getOrElse(index) { 0 }
+        if (part != patched) return part < patched
+    }
+    return false
+}
+
 subprojects {
     configurations.configureEach {
+        resolutionStrategy.eachDependency {
+            val version = requested.version
+            if (requested.group == "com.google.guava" && requested.name == "guava" &&
+                version != null && isOlderThanPatchedGuava(version)
+            ) {
+                useVersion("${patchedGuava.joinToString(".")}-${version.substringAfter('-', "jre")}")
+                because("GHSA-xxph-c9ww-hj94")
+            }
+        }
         val configurationName = name
         buildToolSecurityPins[configurationName]?.forEach { notation ->
             this@subprojects.dependencies.constraints.add(configurationName, notation) {

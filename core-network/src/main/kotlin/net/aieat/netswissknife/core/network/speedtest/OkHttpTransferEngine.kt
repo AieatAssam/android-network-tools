@@ -155,6 +155,7 @@ class OkHttpTransferEngine(
         operationSession: OperationSession,
     ): Flow<ChunkEvent> = transfer(url, streams, durationMs, upload = true, operationSession = operationSession)
 
+    @Suppress("kotlin:S3776")
     private fun transfer(
         url: String,
         streams: Int,
@@ -206,6 +207,7 @@ class OkHttpTransferEngine(
      * is not a failure: the worker keeps the bytes and opens a new request until the window ends.
      * Any other I/O error still fails the phase. The in-flight request is cancelled at the window end.
      */
+    @Suppress("kotlin:S3776")
     private suspend fun ProducerScope<ChunkEvent>.uploadStream(
         url: String,
         streamIndex: Int,

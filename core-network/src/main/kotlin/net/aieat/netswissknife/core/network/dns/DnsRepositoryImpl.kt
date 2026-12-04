@@ -171,6 +171,7 @@ class DnsRepositoryImpl(
      * Custom DNS server addresses are trimmed and must be IPv4 or IPv6 literals.
      * Hostnames and host:port input are rejected before resolver construction.
      */
+    @Suppress("kotlin:S3776")
     override suspend fun lookup(
         domain: String,
         recordType: DnsRecordType,

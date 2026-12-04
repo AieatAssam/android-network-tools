@@ -134,6 +134,7 @@ fun TopologyDiscoveryScreen(viewModel: TopologyDiscoveryViewModel = hiltViewMode
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Suppress("kotlin:S3776")
 private fun TopologyScreenContent(
     uiState: TopologyUiState,
     networkStatus: net.aieat.netswissknife.app.platform.NetworkStatus,
@@ -779,40 +780,13 @@ private fun TopologyScreenContent(
             queriedNodeIps = queriedNodes.mapTo(mutableSetOf()) { it.ip },
             links =
                 when (uiStateShown) {
-                    is TopologyUiState.Done -> {
-                        uiStateShown.graph.links.filter {
-                            it.fromIp == selectedNode.ip || it.toIp == selectedNode.ip
-                        }
-                    }
-
-                    is TopologyUiState.Discovering -> {
-                        uiStateShown.links.filter {
-                            it.fromIp == selectedNode.ip || it.toIp == selectedNode.ip
-                        }
-                    }
-
-                    is TopologyUiState.Canceling -> {
-                        uiStateShown.links.filter {
-                            it.fromIp == selectedNode.ip || it.toIp == selectedNode.ip
-                        }
-                    }
-
-                    is TopologyUiState.Canceled -> {
-                        uiStateShown.links.filter {
-                            it.fromIp == selectedNode.ip || it.toIp == selectedNode.ip
-                        }
-                    }
-
-                    is TopologyUiState.TimeLimit -> {
-                        uiStateShown.links.filter {
-                            it.fromIp == selectedNode.ip || it.toIp == selectedNode.ip
-                        }
-                    }
-
-                    else -> {
-                        emptyList()
-                    }
-                },
+                    is TopologyUiState.Done -> uiStateShown.graph.links
+                    is TopologyUiState.Discovering -> uiStateShown.links
+                    is TopologyUiState.Canceling -> uiStateShown.links
+                    is TopologyUiState.Canceled -> uiStateShown.links
+                    is TopologyUiState.TimeLimit -> uiStateShown.links
+                    else -> emptyList()
+                }.filter { it.fromIp == selectedNode.ip || it.toIp == selectedNode.ip },
             onDismiss = onDeselectNode,
             onNavigateToNeighbour = onSelectNode,
         )

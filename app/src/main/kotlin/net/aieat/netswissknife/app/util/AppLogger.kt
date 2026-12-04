@@ -76,8 +76,8 @@ object AppLogger {
     fun clearLogs() {
         val file = logFile ?: return
         synchronized(this) {
-            file.delete()
-            File(file.parent, LOG_BACKUP_NAME).delete()
+            val cleared = listOf(file, File(file.parent, LOG_BACKUP_NAME)).all { !it.exists() || it.delete() }
+            if (!cleared) Log.w(LOGCAT_TAG, "Could not delete every log file")
         }
         i("AppLogger", "Logs cleared")
     }
@@ -102,8 +102,9 @@ object AppLogger {
             // Rotate when the file gets too large
             if (file.exists() && file.length() > MAX_LOG_BYTES) {
                 val backup = File(file.parent, LOG_BACKUP_NAME)
-                backup.delete()
-                file.renameTo(backup)
+                // If rotation fails the log keeps growing in place, which only costs disk space.
+                val rotated = (!backup.exists() || backup.delete()) && file.renameTo(backup)
+                if (!rotated) Log.w(LOGCAT_TAG, "Could not rotate the log file")
             }
             try {
                 file.appendText(entry)

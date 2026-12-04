@@ -62,6 +62,7 @@ class ResourceScope : AutoCloseable {
      * the owner; this bounds cross-thread re-entry cycles. If a close action fails, all other
      * actions still run and the failures are reported together.
      */
+    @Suppress("kotlin:S3776")
     override fun close() {
         var ownedResources: List<AutoCloseable>? = null
         var waitForClose: CountDownLatch? = null

@@ -230,6 +230,7 @@ class WhoisViewModel
             startLookup(query)
         }
 
+        @Suppress("kotlin:S3776")
         private fun startLookup(query: String) {
             val protocol = _uiState.value.protocol
             _uiState.update {

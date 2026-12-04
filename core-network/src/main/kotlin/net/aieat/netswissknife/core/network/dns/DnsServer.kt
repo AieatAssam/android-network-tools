@@ -4,6 +4,7 @@ package net.aieat.netswissknife.core.network.dns
  * Represents a DNS server to use for lookups.
  * Includes well-known public resolvers and support for custom server addresses.
  */
+@Suppress("kotlin:S1313") // Public resolver addresses are this type's data.
 sealed class DnsServer {
     /**
      * Uses the device's configured DNS resolver.

@@ -3,7 +3,7 @@ package net.aieat.netswissknife.core.network.httprobe.engine
 import java.io.InputStream
 
 /** Small transport boundary: redirect policy and result mapping stay in the repository. */
-interface HttpEngine {
+fun interface HttpEngine {
     fun newCall(request: HttpEngineRequest): HttpEngineCall
 }
 

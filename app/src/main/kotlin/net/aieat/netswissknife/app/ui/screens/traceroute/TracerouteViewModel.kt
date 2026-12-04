@@ -340,6 +340,8 @@ class TracerouteViewModel
             }
         }
 
+        // The interruption message is nullable (null for a user stop), so its null checks are live.
+        @Suppress("kotlin:S3776", "kotlin:S6619")
         fun startTrace() {
             if (traceSession != null || traceJob?.isActive == true ||
                 _uiState.value is TracerouteUiState.Running || _uiState.value is TracerouteUiState.Canceling

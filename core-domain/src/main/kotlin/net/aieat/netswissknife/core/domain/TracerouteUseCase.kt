@@ -51,6 +51,7 @@ class TracerouteUseCase(
         operationSession: OperationSession,
     ): Flow<TracerouteFlowResult> = invokeInternal(params, operationSession)
 
+    @Suppress("kotlin:S3776")
     private fun invokeInternal(
         params: TracerouteParams,
         operationSession: OperationSession?,

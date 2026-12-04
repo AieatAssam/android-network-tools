@@ -2,11 +2,11 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CyclomaticComplexMethod:PortScanUseCase.kt:PortScanUseCase$private fun execute: Flow&lt;PortScanFlowResult&gt;</ID>
-    <ID>CyclomaticComplexMethod:TracerouteUseCase.kt:TracerouteUseCase$private fun invokeInternal: Flow&lt;TracerouteFlowResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:PortScanUseCase.kt:PortScanUseCase$@Suppress("kotlin:S3776") private fun execute: Flow&lt;PortScanFlowResult&gt;</ID>
+    <ID>CyclomaticComplexMethod:TracerouteUseCase.kt:TracerouteUseCase$@Suppress("kotlin:S3776") private fun invokeInternal: Flow&lt;TracerouteFlowResult&gt;</ID>
     <ID>LongMethod:LanScanUseCase.kt:LanScanUseCase$private fun execute: Flow&lt;LanScanFlowResult&gt;</ID>
-    <ID>LongMethod:PortScanUseCase.kt:PortScanUseCase$private fun execute: Flow&lt;PortScanFlowResult&gt;</ID>
-    <ID>LongMethod:TracerouteUseCase.kt:TracerouteUseCase$private fun invokeInternal: Flow&lt;TracerouteFlowResult&gt;</ID>
+    <ID>LongMethod:PortScanUseCase.kt:PortScanUseCase$@Suppress("kotlin:S3776") private fun execute: Flow&lt;PortScanFlowResult&gt;</ID>
+    <ID>LongMethod:TracerouteUseCase.kt:TracerouteUseCase$@Suppress("kotlin:S3776") private fun invokeInternal: Flow&lt;TracerouteFlowResult&gt;</ID>
     <ID>MagicNumber:DnsLookupUseCase.kt:DnsLookupUseCase$253</ID>
     <ID>MagicNumber:HttpProbeUseCase.kt:65_535</ID>
     <ID>MagicNumber:HttpProbeUseCase.kt:HttpProbeUseCase$500</ID>

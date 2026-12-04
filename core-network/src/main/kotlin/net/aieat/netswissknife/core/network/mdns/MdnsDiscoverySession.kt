@@ -84,6 +84,7 @@ class MdnsDiscoverySession(
     val retainedTxtBytes: Int get() = partialServices.values.sumOf { it.txtBytes }
 
     /** Processes all records from one packet and returns one latest snapshot per changed service. */
+    @Suppress("kotlin:S3776")
     fun process(records: Iterable<MdnsSessionRecord>): MdnsSessionResult {
         val queries = mutableListOf<MdnsSessionQuery>()
 

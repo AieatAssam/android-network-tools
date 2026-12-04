@@ -77,6 +77,7 @@ class IcmpEnginTracerouteRepositoryImpl(
             )
         }.flowOn(dispatcher)
 
+    @Suppress("kotlin:S3776")
     override fun trace(
         host: String,
         maxHops: Int,

@@ -43,6 +43,8 @@ object SubnetUtils {
                 .getOrDefault(false)
             if (!eligible) continue
 
+            // Java API returns a platform list type.
+            @Suppress("kotlin:S6524")
             val addresses = runCatching { iface.interfaceAddresses }.getOrNull() ?: continue
             for (ifaceAddr in addresses) {
                 val address = ifaceAddr.address as? Inet4Address ?: continue

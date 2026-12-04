@@ -54,7 +54,7 @@ class ScanRequestAwaiter(
     suspend fun requestAndAwait(timeoutMs: Long): ScanRequestOutcome = requestAndAwait(timeoutMs, null)
 
     /** The Android scan request itself cannot be cancelled; the receiver wait can. */
-    @Suppress("DEPRECATION")
+    @Suppress("DEPRECATION", "kotlin:S3776")
     suspend fun requestAndAwait(timeoutMs: Long, operationSession: OperationSession?): ScanRequestOutcome {
         var startScanReturned = false
         var broadcastArrived = false

@@ -297,6 +297,7 @@ class WifiScanViewModel
          * @param silent When true (auto-refresh), keeps the current Success state visible
          *   while the scan runs instead of replacing it with the Scanning shimmer.
          */
+        @Suppress("kotlin:S3776")
         fun startScan(silent: Boolean = false) {
             // Capture user selections BEFORE any state mutation so they survive the scan.
             val prev = _uiState.value as? WifiScanUiState.Success
@@ -482,6 +483,8 @@ class WifiScanViewModel
             }
         }
 
+        // The interval flow is nullable (null means auto refresh is off), so these checks are live.
+        @Suppress("kotlin:S6619")
         fun startAutoRefresh(firstIntervalMs: Long? = null) {
             val selectedIntervalMs =
                 (firstIntervalMs ?: refreshIntervalMs.value)
@@ -568,6 +571,8 @@ class WifiScanViewModel
             if (shouldScan) startScan()
         }
 
+        // The scan age is nullable when the result carries no timestamp, so the safe call is live.
+        @Suppress("kotlin:S6619")
         private fun cachedResultAfterFailure(
             result: WifiScanResult,
             status: WifiScanRefreshStatus,

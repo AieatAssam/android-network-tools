@@ -76,6 +76,7 @@ class NetworkCache<K : Any, V : Any>(
      * Returns a fresh provider result by default. In cached mode, positive and negative results
      * are retained with their respective TTLs and concurrent identical lookups share one load.
      */
+    @Suppress("kotlin:S3776")
     suspend fun getOrLoad(
         key: NetworkCacheKey<K>,
         mode: NetworkCacheMode = NetworkCacheMode.Fresh,

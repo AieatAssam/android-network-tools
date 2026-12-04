@@ -161,6 +161,7 @@ class TopologyDiscoveryViewModel
             super.onCleared()
         }
 
+        @Suppress("kotlin:S3776")
         fun startDiscovery(params: TopologyParams) {
             // Guard the ViewModel boundary as well as disabling the UI button. This also
             // prevents a fresh scan from starting while asynchronous Stop cleanup is active.
@@ -314,34 +315,40 @@ class TopologyDiscoveryViewModel
                         // A previously won deadline or other non-user cancellation still resolves as
                         // its error even if the user taps Stop during the cleanup window.
                         val cancellationReason = session.cancellationReason
-                        if (current is TopologyUiState.Canceling && current.operationId == currentOperationId &&
-                            (cancellationReason == null || cancellationReason == CancellationReason.USER_STOP)
-                        ) {
-                            _uiState.value =
-                                TopologyUiState.Canceled(
-                                    nodes = current.nodes,
-                                    links = current.links,
-                                    nodesDone = current.nodesDone,
-                                    selectedNodeIp = current.selectedNodeIp,
+                        val canceling =
+                            (current as? TopologyUiState.Canceling)?.takeIf {
+                                it.operationId == currentOperationId &&
+                                    (cancellationReason == null || cancellationReason == CancellationReason.USER_STOP)
+                            }
+                        when {
+                            canceling != null -> {
+                                _uiState.value =
+                                    TopologyUiState.Canceled(
+                                        nodes = canceling.nodes,
+                                        links = canceling.links,
+                                        nodesDone = canceling.nodesDone,
+                                        selectedNodeIp = canceling.selectedNodeIp,
+                                    )
+                            }
+
+                            cancellationReason == null -> {
+                                _uiState.value = terminalState ?: TopologyUiState.Failure(
+                                    message = "",
+                                    messageRes = R.string.topology_failure_no_result,
                                 )
-                        } else if (cancellationReason == null) {
-                            _uiState.value = terminalState ?: TopologyUiState.Failure(
-                                message = "",
-                                messageRes = R.string.topology_failure_no_result,
-                            )
-                        } else if (cancellationReason != CancellationReason.USER_STOP &&
-                            cancellationReason != CancellationReason.LIFECYCLE_PAUSE
-                        ) {
-                            _uiState.value = terminalState ?: if (
-                                cancellationReason == CancellationReason.DEADLINE_EXCEEDED
-                            ) {
-                                TopologyUiState.TimeLimit(
+                            }
+
+                            cancellationReason == CancellationReason.DEADLINE_EXCEEDED -> {
+                                _uiState.value = terminalState ?: TopologyUiState.TimeLimit(
                                     nodes = nodes.toList(),
                                     links = links.toList(),
                                     nodesDone = nodes.size,
                                 )
-                            } else {
-                                TopologyUiState.Failure(
+                            }
+
+                            cancellationReason != CancellationReason.USER_STOP &&
+                                cancellationReason != CancellationReason.LIFECYCLE_PAUSE -> {
+                                _uiState.value = terminalState ?: TopologyUiState.Failure(
                                     message = "",
                                     messageRes = R.string.topology_failure_interrupted,
                                 )

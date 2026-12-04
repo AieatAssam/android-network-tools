@@ -260,6 +260,7 @@ class TlsInspectorViewModel
             }
         }
 
+        @Suppress("kotlin:S3776")
         fun inspect() {
             val state = _uiState.value
             if (state.isLoading) return

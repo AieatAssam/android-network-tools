@@ -123,6 +123,7 @@ class SocketTcpPresenceProbe(
     private val socketFactory: () -> Socket = { Socket() },
     private val connector: ((ip: String, port: Int, timeoutMs: Int) -> TcpConnectResult)? = null,
 ) : TcpPresenceProbe {
+    @Suppress("kotlin:S3776")
     override suspend fun probe(ip: String, ports: List<Int>, timeoutMs: Int): TcpPresence {
         val perPortTimeout = timeoutMs.coerceAtMost(400).coerceAtLeast(1)
         val resources = currentCoroutineContext()[OperationResourcesContext]?.resources

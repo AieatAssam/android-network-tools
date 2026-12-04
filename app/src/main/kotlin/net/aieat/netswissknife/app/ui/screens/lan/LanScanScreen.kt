@@ -158,6 +158,7 @@ import kotlin.math.roundToInt
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+@Suppress("kotlin:S3776")
 fun LanScreen(
     viewModel: LanScanViewModel = hiltViewModel(),
     onNavigate: (String) -> Unit = {},

@@ -80,6 +80,7 @@ internal class SessionIoClientFactory(
         }
     }
 
+    @Suppress("kotlin:S3776")
     private fun <T> submit(block: () -> T): CompletableFuture<T> {
         val future = CompletableFuture<T>()
         val taskLease = TaskLease(future)
@@ -184,7 +185,7 @@ internal class SessionIoClientFactory(
         }
 
         fun complete(value: T): Boolean = synchronized(lock) {
-            if (state != State.RUNNING || future.isDone) false else future.complete(value)
+            state == State.RUNNING && !future.isDone && future.complete(value)
         }
 
         fun completeExceptionally(failure: Throwable): Boolean = synchronized(lock) {

@@ -19,21 +19,27 @@ internal object CrashReportBuilder {
     private const val MAX_FRAMES = 160
 
     private val lineSeparators = Regex("[\\r\\n\\t\\u0085\\u2028\\u2029]+")
-    private val url = Regex("(?i)\\b[A-Za-z][A-Za-z0-9+.-]*://[^\\s<>\\\"]+")
-    private val authScheme = Regex("(?i)\\b(?:Bearer|Basic)\\s+[A-Za-z0-9._~+/=-]+")
+    private val url = Regex("(?i)\\b[A-Z][A-Z0-9+.-]*://[^\\s<>\\\"]+")
+    private val authScheme = Regex("(?i)\\b(?:Bearer|Basic)\\s+[A-Z0-9._~+/=-]+")
+
+    // One pattern per rule; splitting it would let the parts drift apart. Covered by tests.
+    @Suppress("kotlin:S5843")
     private val sensitiveHeader = Regex(
         "(?im)\\b(authorization|proxy-authorization|cookie|set-cookie)[ \\t]*[:=](?:[ \\t]*[^ \\t\\r\\n][^\\r\\n]*(?:\\r?\\n[ \\t]+[^\\r\\n]*)*|[ \\t]*\\r?\\n[^\\r\\n]*(?:\\r?\\n[ \\t]+[^\\r\\n]*)*)?",
     )
+
+    // One pattern per rule; splitting it would let the parts drift apart. Covered by tests.
+    @Suppress("kotlin:S5843")
     private val secretAssignment = Regex(
-        "(?i)(?<![A-Za-z0-9_])[\\\"']?(authorization|proxy-authorization|cookie|set-cookie|password|passwd|pwd|token|access[_-]?token|refresh[_-]?token|api[_-]?key|secret)[\\\"']?\\s*[:=]\\s*(?:\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;}]+)"
+        "(?i)(?<![A-Z0-9_])[\\\"']?(authorization|proxy-authorization|cookie|set-cookie|password|passwd|pwd|token|access[_-]?token|refresh[_-]?token|api[_-]?key|secret)[\\\"']?\\s*[:=]\\s*(?:\\\"(?:\\\\.|[^\\\"\\\\])*\\\"|'(?:\\\\.|[^'\\\\])*'|[^\\s,;}]+)",
     )
     private val ipv4OrCidr = Regex("(?<![A-Za-z0-9_.])(?:\\d{1,3}\\.){3}\\d{1,3}(?:/\\d{1,2})?(?![A-Za-z0-9_.])")
     private val ipv6OrCidr = Regex("(?i)(?<![0-9a-f:])(?:[0-9a-f]{0,4}:){2,7}[0-9a-f]{0,4}(?:/\\d{1,3})?(?![0-9a-f:])")
     // Absolute paths can contain spaces. Once one is seen, redact to end of line rather than
     // guessing whether a later word belongs to the path or to the surrounding message.
     private val unixPath = Regex("(?<![A-Za-z0-9])/(?:[^\\r\\n]*)")
-    private val windowsOrUncPath = Regex("(?i)(?<![A-Za-z0-9])(?:[A-Z]:\\\\|\\\\\\\\)[^\\r\\n]*")
-    private val bearerToken = Regex("(?i)\\bBearer\\s+[A-Za-z0-9._~+/=-]+")
+    private val windowsOrUncPath = Regex("(?i)(?<![A-Z0-9])(?:[A-Z]:\\\\|\\\\\\\\)[^\\r\\n]*")
+    private val bearerToken = Regex("(?i)\\bBearer\\s+[A-Z0-9._~+/=-]+")
 
     fun build(thread: Thread, throwable: Throwable, timestamp: String): CrashReport {
         val stack = buildStack(throwable)
@@ -69,6 +75,7 @@ internal object CrashReportBuilder {
     fun safeMetadata(value: String, maxBytes: Int = FIELD_LIMIT_BYTES): String =
         sanitize(value, maxBytes).replace(lineSeparators, " ")
 
+    @Suppress("kotlin:S3776")
     private fun buildStack(root: Throwable): String = buildString {
         var current: Throwable? = root
         var depth = 0

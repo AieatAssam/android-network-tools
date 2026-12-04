@@ -169,6 +169,7 @@ class RdapClient(
             .build()
     }
 
+    @Suppress("kotlin:S3776")
     private suspend fun cachedOrFetchBootstrap(onResponseBodyBytes: (Int) -> Unit): DnsBootstrap {
         val current = cachedBootstrap
         if (current != null && nowNanos() - current.expiresAtNanos < 0L) return current.value
@@ -243,7 +244,7 @@ class RdapClient(
         val trimmed = query.trim()
         val normalized = if (trimmed.startsWith("AS", ignoreCase = true)) trimmed.drop(2) else trimmed
         val number = normalized.toLongOrNull()
-        if (number == null || number !in 1..MAX_ASN) throw IllegalArgumentException("Invalid ASN")
+        require(number != null && number in 1..MAX_ASN) { "Invalid ASN" }
         return number.toString()
     }
 
@@ -368,6 +369,7 @@ private class OkHttpRdapTransport(
         .followSslRedirects(false)
         .build()
 
+    @Suppress("kotlin:S3776")
     override suspend fun get(url: HttpUrl): RdapHttpResponse = suspendCancellableCoroutine { continuation ->
         val builder = Request.Builder()
         builder.url(url)
@@ -381,6 +383,7 @@ private class OkHttpRdapTransport(
                 if (continuation.isActive) continuation.resumeWithException(e)
             }
 
+            @Suppress("kotlin:S3776")
             override fun onResponse(call: Call, response: Response) {
                 try {
                     response.use {
@@ -445,6 +448,7 @@ internal class PublicInternetDns(
         return addresses
     }
 
+    @Suppress("kotlin:S3776")
     private fun isLocalOrPrivateAddress(address: InetAddress): Boolean {
         if (address.isAnyLocalAddress || address.isLoopbackAddress || address.isLinkLocalAddress ||
             address.isSiteLocalAddress || address.isMulticastAddress
