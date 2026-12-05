@@ -42,9 +42,7 @@ class FullAppSubnetEndToEndTest {
         completeFirstRunOnboardingIfVisible()
 
         composeRule.onNodeWithText(context.getString(R.string.app_name_full)).assertIsDisplayed()
-        composeRule
-            .onNodeWithTag(HomeScreenTestTags.TOOL_GRID)
-            .performScrollToNode(hasText(context.getString(R.string.tool_subnet_label)))
+        scrollToolGridTo(context.getString(R.string.tool_subnet_label))
         composeRule.onNodeWithText(context.getString(R.string.tool_subnet_label)).performClick()
         composeRule.mainClock.advanceTimeBy(1_000L)
 
@@ -63,6 +61,23 @@ class FullAppSubnetEndToEndTest {
         composeRule.onNodeWithText("192.168.1.0").assertIsDisplayed()
         composeRule.onNodeWithText(context.getString(R.string.subnet_broadcast)).assertIsDisplayed()
         composeRule.onNodeWithText("192.168.1.255").assertIsDisplayed()
+    }
+
+    /**
+     * `performScrollToNode` scrolls a lazy list one viewport at a time and waits for each scroll to
+     * land before looking again. Each scroll runs in a coroutine on the test clock, so while the
+     * clock is paused it never lands and the search spins forever instead of failing. Let the clock
+     * run for the scroll only.
+     */
+    private fun scrollToolGridTo(label: String) {
+        composeRule.mainClock.autoAdvance = true
+        try {
+            composeRule
+                .onNodeWithTag(HomeScreenTestTags.TOOL_GRID)
+                .performScrollToNode(hasText(label))
+        } finally {
+            composeRule.mainClock.autoAdvance = false
+        }
     }
 
     private fun completeFirstRunOnboardingIfVisible() {
