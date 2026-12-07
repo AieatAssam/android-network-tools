@@ -23,7 +23,7 @@ buildscript {
         classpath("org.apache.httpcomponents:httpclient:4.5.14")
         // GHSA-xxph-c9ww-hj94: Guava up to 33.7.1 allocates unbounded memory
         // when deserializing its compact collections.
-        classpath("com.google.guava:guava:33.7.2-jre")
+        classpath("com.google.guava:guava:33.8.0-jre")
     }
     configurations.classpath {
         resolutionStrategy.force("org.freemarker:freemarker:2.3.35")
@@ -57,8 +57,8 @@ val buildToolSecurityPins = mapOf(
     ),
     // ktlint 1.8.0 bundles Logback 1.3.16; the published fixes are on 1.5.x.
     "ktlint" to listOf(
-        "ch.qos.logback:logback-classic:1.5.38",
-        "ch.qos.logback:logback-core:1.5.38",
+        "ch.qos.logback:logback-classic:1.6.8",
+        "ch.qos.logback:logback-core:1.6.8",
     ),
 )
 
