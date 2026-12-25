@@ -7,7 +7,7 @@ snmp4j = "3.13.2"
 # the latest available tag (github.com/impalex/icmpenguin/releases). Re-check
 # periodically and drop this comment once a 1.0.0 stable ships.
 icmpenguin = "1.0.0-rc.4"
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 ksp = "2.3.16"
 composeBom = "2026.12.00"
 material3AdaptiveNavSuite = "1.5.0"
