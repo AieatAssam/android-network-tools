@@ -47,7 +47,7 @@ android-network-tools/
 | Language | Kotlin 2.4.x | JDK 21, Kotlin DSL everywhere |
 | UI | Jetpack Compose + Material 3 | **High-fidelity, animated UI required** |
 | Navigation | Navigation Compose 2.10.x | Bottom nav + animated transitions |
-| DI | Hilt 2.60.x | `@HiltViewModel`, `@AndroidEntryPoint` |
+| DI | Hilt 2.61.x | `@HiltViewModel`, `@AndroidEntryPoint` |
 | Async | Coroutines + Flow | `viewModelScope`, `StateFlow` |
 | Quality | Android Lint + CodeQL | Lint gates on errors (warnings reported, not blocking); dependency updates are reported from the root build |
 | Testing | JUnit 5 + MockK | TDD (Red → Green → Refactor) |
